@@ -74,7 +74,7 @@ async def startup_event():
     emotion_crystallizer = EmotionCrystallizer(db_manager)
     heart_orchestrator = HeartOrchestrator(db_manager, emotion_crystallizer)
     health_manager = HealthManager(db_manager)
-    prifrom cerebellum import Cerebellum
+    from cerebellum import Cerebellum
 
 # ... (other imports)
 
@@ -89,7 +89,8 @@ async def startup_event():
         truth_recognizer=truth_recognizer, imm_instance=imm,
         expression_protocol_instance=expression_protocol,
         cerebellum_instance=cerebellum_instance
-    )app_state["soul"] = soul
+        ) 
+    app_state["soul"] = soul
     
     logger.info("Starting the Soul's main life cycle...")
     asyncio.create_task(soul.live())
