@@ -12,22 +12,22 @@ class VirtualPhysiology:
         The formulas are designed to mimic biological effects.
         """
         cortisol = hormone_levels.get("cortisol", 0.1)
-        dopamine = hormone_levels.get("dopamine", 0.4)
+        dopamine = hormone_levels.get("dopamine", 0.0)
         oxytocin = hormone_levels.get("oxytocin", 0.0)
-        serotonin = hormone_levels.get("serotonin", 0.5)
+        serotonin = hormone_levels.get("serotonin", 0.0)
         adrenaline = hormone_levels.get("adrenaline", 0.0)
 
         # Heart Rate: Adrenaline and Cortisol increase it; Serotonin calms it.
         heart_rate = 60 + (adrenaline * 60) + (cortisol * 20) - (serotonin * 10)
         
         # Neural Excitation: Dopamine drives motivation; Cortisol (stress) can inhibit it long-term.
-        neural_excitation = 0.5 + (dopamine * 0.5) - (cortisol * 0.2)
+        neural_excitation = (dopamine * 0.5) - (cortisol * 0.2)
         
         # Temperature Shift: Oxytocin (bonding) creates "warmth"; Adrenaline (anger) creates "heat."
         temperature_shift = (oxytocin * 0.8) + (adrenaline * 0.4)
 
         # Sensory Acuity: Adrenaline (fear) sharpens senses.
-        sensory_acuity = 0.7 + (adrenaline * 0.3)
+        sensory_acuity = (adrenaline * 0.3)
         
         # Assemble the final, unlabeled physiological signature.
         physio_state_signature = {
