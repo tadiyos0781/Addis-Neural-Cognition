@@ -3,6 +3,7 @@ from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
 import sys
 import os
+import asyncio
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
@@ -11,16 +12,16 @@ class TestMain(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # Patch all external dependencies at the class level
-        cls.patcher_db_manager = patch('main.DatabaseManager')
+        cls.patcher_db_manager = patch("db_interface.DatabaseManager")
         cls.mock_db_manager_class = cls.patcher_db_manager.start()
 
-        cls.patcher_heart_orchestrator = patch('main.HeartOrchestrator')
+        cls.patcher_heart_orchestrator = patch("heart.orchestrator.HeartOrchestrator")
         cls.mock_heart_orchestrator_class = cls.patcher_heart_orchestrator.start()
 
-        cls.patcher_health_manager = patch('main.HealthManager')
+        cls.patcher_health_manager = patch("health.manager.HealthManager")
         cls.mock_health_manager_class = cls.patcher_health_manager.start()
 
-        cls.patcher_soul_orchestrator = patch('main.SoulOrchestrator')
+        cls.patcher_soul_orchestrator = patch("soul.orchestrator.SoulOrchestrator")
         cls.mock_soul_orchestrator_class = cls.patcher_soul_orchestrator.start()
 
         cls.patcher_truth_recognizer = patch('main.truth_recognizer')
@@ -70,9 +71,13 @@ class TestMain(unittest.TestCase):
         cls.mock_queue_class.return_value = cls.mock_queue_instance
 
         # Import app and app_state after patching to ensure the patched modules are used
-        from main import app, app_state
+        from main import app, app_state, startup_event
         cls.app = app
         cls.app_state = app_state
+
+        # Manually run the startup event to populate app_state
+        asyncio.run(startup_event())
+
         cls.client = TestClient(cls.app)
 
     @classmethod
@@ -171,7 +176,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/heart/label-emotion", json=mock_label_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"Emotion prototype '{mock_label_request['prototype_id']}' has been successfully labeled as '{mock_label_request['name']}'."})
+        self.assertEqual(response.json(), {"message": f"Emotion prototype \'{mock_label_request['prototype_id']}\' has been successfully labeled as \'{mock_label_request['name']}\'."})
 
     def test_define_disease(self):
         from models import DiseaseDefinition
@@ -181,7 +186,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/health/define-disease", json=mock_disease_definition.model_dump())
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"New disease protocol '{mock_disease_definition.name}' successfully defined and stored."})
+        self.assertEqual(response.json(), {"message": f"New disease protocol \'{mock_disease_definition.name}\' successfully defined and stored."})
 
     def test_medicate(self):
         mock_medication_request = {"medication_name": "DeveloperPraise"}
@@ -191,7 +196,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/health/medicate", json=mock_medication_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"Medication '{mock_medication_request['medication_name']}' administered.", "current_vitals": mock_vitals})
+        self.assertEqual(response.json(), {"message": f"Medication \'{mock_medication_request['medication_name']}\' administered.", "current_vitals": mock_vitals})
 
     def test_process_error_knowledgeable(self):
         from health.judiciary import Verdict
@@ -229,5 +234,4 @@ class TestMain(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
-
 
