@@ -6,13 +6,14 @@ import os
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# Import app directly for testing, as we will mock its dependencies
-from main import app, app_state
-
 class TestMain(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        from main import app, app_state
+        cls.app = app
+        cls.client = TestClient(app)
+
         # Patch all external dependencies at the class level
         cls.patcher_db_manager = patch('main.DatabaseManager')
         cls.mock_db_manager_class = cls.patcher_db_manager.start()
@@ -72,16 +73,6 @@ class TestMain(unittest.TestCase):
         cls.mock_judiciary_class.return_value = cls.mock_judiciary_instance
         cls.mock_queue_class.return_value = cls.mock_queue_instance
 
-        # Manually set up app_state as it would be during startup
-        app_state["db_manager"] = cls.mock_db_manager_instance
-        app_state["soul"] = cls.mock_soul_orchestrator_instance
-        app_state["soul"].heart_orchestrator = cls.mock_heart_orchestrator_instance
-        app_state["soul"].health_manager = cls.mock_health_manager_instance
-        app_state["soul"].priority_learning_queue = cls.mock_queue_instance
-
-        # Initialize the TestClient after all patching and app_state setup
-        cls.client = TestClient(app)
-
     @classmethod
     def tearDownClass(cls):
         # Stop all patchers
@@ -97,9 +88,6 @@ class TestMain(unittest.TestCase):
         cls.patcher_judiciary.stop()
         cls.patcher_pre_execution_check.stop()
         cls.patcher_queue.stop()
-
-        # Clear app_state
-        app_state.clear()
 
     def setUp(self):
         # Reset mocks before each test to ensure clean state
@@ -199,7 +187,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/health/define-disease", json=mock_disease_definition.model_dump())
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"New disease protocol \'{mock_disease_definition.name}\' successfully defined and stored."})
+        self.assertEqual(response.json(), {"message": f"New disease protocol '{mock_disease_definition.name}' successfully defined and stored."})
         self.mock_db_manager_instance.define_new_disease.assert_called_once_with(mock_disease_definition)
 
     def test_medicate(self):
