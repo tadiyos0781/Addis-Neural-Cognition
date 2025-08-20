@@ -10,9 +10,11 @@ class TestMain(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # Import app and app_state here to ensure they are loaded after sys.path is set
         from main import app, app_state
         cls.app = app
-        cls.client = TestClient(app)
+        cls.app_state = app_state
+        cls.client = TestClient(cls.app)
 
         # Patch all external dependencies at the class level
         cls.patcher_db_manager = patch('main.DatabaseManager')
@@ -176,7 +178,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/heart/label-emotion", json=mock_label_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"Emotion prototype '{mock_label_request['prototype_id']}' has been successfully labeled as '{mock_label_request['name']}'."})
+        self.assertEqual(response.json(), {"message": f"Emotion prototype \'{mock_label_request['prototype_id']}\' has been successfully labeled as \'{mock_label_request['name']}\'."})
         self.mock_db_manager_instance.update_prototype_with_label.assert_called_once_with(prototype_id=mock_label_request["prototype_id"], name=mock_label_request["name"], description=mock_label_request["description"])
 
     def test_define_disease(self):
@@ -187,7 +189,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/health/define-disease", json=mock_disease_definition.model_dump())
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"New disease protocol '{mock_disease_definition.name}' successfully defined and stored."})
+        self.assertEqual(response.json(), {"message": f"New disease protocol \'{mock_disease_definition.name}\' successfully defined and stored."})
         self.mock_db_manager_instance.define_new_disease.assert_called_once_with(mock_disease_definition)
 
     def test_medicate(self):
@@ -198,7 +200,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/health/medicate", json=mock_medication_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"Medication '{mock_medication_request['medication_name']}' administered.", "current_vitals": mock_vitals})
+        self.assertEqual(response.json(), {"message": f"Medication \'{mock_medication_request['medication_name']}\' administered.", "current_vitals": mock_vitals})
         self.mock_health_manager_instance.administer_medication.assert_called_once_with(mock_medication_request["medication_name"])
 
     def test_process_error_knowledgeable(self):
@@ -218,7 +220,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/brain/process-error", json=mock_error_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"verdict": "IGNORANT_ERROR", "consequence_taken": "Learning Opportunity: 'new_topic' has been added to the priority learning queue."})
+        self.assertEqual(response.json(), {"verdict": "IGNORANT_ERROR", "consequence_taken": "Learning Opportunity: \'new_topic\' has been added to the priority learning queue."})
         self.mock_queue_class.return_value.put.assert_called_once_with("new_topic")
 
     def test_dangerous_command_blocked(self):
