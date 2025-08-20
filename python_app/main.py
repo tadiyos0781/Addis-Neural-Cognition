@@ -76,8 +76,9 @@ async def startup_event():
     health_manager = HealthManager(db_manager)
     from cerebellum import Cerebellum
 
-# ... (other imports)
-
+    # Create missing variables
+    priority_learning_queue = Queue()
+    imm = InternalMonologueModeler()
     expression_protocol = UnifiedExpressionProtocol()
     cerebellum_instance = Cerebellum(expression_protocol)
 

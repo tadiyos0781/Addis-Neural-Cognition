@@ -27,9 +27,6 @@ class TestMain(unittest.TestCase):
         cls.patcher_truth_recognizer = patch('main.truth_recognizer')
         cls.mock_truth_recognizer_class = cls.patcher_truth_recognizer.start()
 
-        cls.patcher_cerebellum_formatter = patch('main.cerebellum_formatter')
-        cls.mock_cerebellum_formatter_class = cls.patcher_cerebellum_formatter.start()
-
         cls.patcher_internal_monologue_modeler = patch('main.InternalMonologueModeler')
         cls.mock_internal_monologue_modeler_class = cls.patcher_internal_monologue_modeler.start()
 
