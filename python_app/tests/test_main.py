@@ -178,7 +178,7 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/heart/label-emotion", json=mock_label_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"Emotion prototype \'{mock_label_request['prototype_id']}\' has been successfully labeled as \'{mock_label_request['name']}\'."})
+        self.assertEqual(response.json(), {"message": f"Emotion prototype \'{mock_label_request['prototype_id']}\' has been successfully labeled as \'{mock_label_request['name']}\'"})
         self.mock_db_manager_instance.update_prototype_with_label.assert_called_once_with(prototype_id=mock_label_request["prototype_id"], name=mock_label_request["name"], description=mock_label_request["description"])
 
     def test_define_disease(self):
