@@ -18,7 +18,7 @@ def developer_praise(manager: 'HealthManager', **kwargs):
     """A medication representing positive reinforcement."""
     logger.info("PHARMACY: Administering 'DeveloperPraise'.")
     manager.heal("cognitive_energy", 0.2)
-    manager.boost_immunity(0.1) # Provides a temporary boost
+    manager.heal("immunity_level", 0.1) # Provides a temporary boost
 
 def self_correction_antidote(manager: 'HealthManager', **kwargs):
     """A powerful medication that cures a specific disease."""

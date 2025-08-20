@@ -47,6 +47,7 @@ class DatabaseManager:
 
         self.logger = logging.getLogger(__name__)
         self.redis_client = None # Start as None
+        self.neo4j_driver = None # Initialize Neo4j driver
 
         # Caches for mapping human-readable names to internal UUIDs
         self.name_to_uuid_cache: Dict[str, str] = {}
@@ -54,9 +55,11 @@ class DatabaseManager:
 
         # Establish connections
         self._connect_to_redis(REDIS_HOST, REDIS_PORT)
-
-        # Preload the cache with existing knowledge from the NLSE
-        # self.preload_existing_knowledge() # We can disable this for unit tests
+        # Connect to Neo4j
+        NEO4J_URI = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+        NEO4J_USER = os.environ.get("NEO4J_USER", "neo4j")
+        NEO4J_PASSWORD = os.environ.get("NEO4J_PASSWORD", "password")
+        self._connect_to_neo4j(NEO4J_URI, (NEO4J_USER, NEO4J_PASSWORD))
         self._initialized = True
 
     def _connect_to_neo4j(self, uri: str, auth: tuple):
@@ -120,13 +123,13 @@ class DatabaseManager:
             response.raise_for_status()
             result = response.json()
             if not result.get("success"):
-                # Use a more specific error if the plan fails
-                raise Exception(f"NLSE plan '{operation_name}' failed: {result.get('message')}")
+                raise ServiceUnavailable(f"NLSE plan '{operation_name}' failed: {result.get('message')}")
             self.logger.info(f"NLSE executed '{operation_name}' plan successfully.")
             return result
-        except requests.RequestException as e:
-            self.logger.error(f"Could not execute '{operation_name}' plan on NLSE: {e}")
-            raise ServiceUnavailable("NLSE service is unavailable.") from e
+        except requests.exceptions.RequestException as e:
+            raise ServiceUnavailable(f"NLSE service is unavailable or returned an error: {e}")
+        except requests.exceptions.HTTPError as e:
+            raise ServiceUnavailable(f"NLSE service returned an HTTP error: {e}")
 
     # --- CORE KNOWLEDGE & LEARNING (NLSE) ---
 
