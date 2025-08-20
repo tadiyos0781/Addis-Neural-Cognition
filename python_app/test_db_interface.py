@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
 # Now we can import the code we want to test
 from db_interface import DatabaseManager
-from models import StructuredTriple
+from models import StructuredTriple, RelationshipType
 
 # --- The Test Suite for the AGI's Core Cognitive Bridge ---
 
@@ -142,7 +142,7 @@ class TestDatabaseManager(unittest.TestCase):
         # Mock the response from the NLSE
         mock_response = {
             "success": True,
-            "results": [[{"id": "mock-uuid", "properties": {"name": {"String": "Man"}}}]]
+            "atoms": [{"id": "mock-uuid", "properties": {"name": {"String": "Man"}}}]
         }
         self.db_manager._execute_nlse_plan.return_value = mock_response
 
@@ -156,7 +156,8 @@ class TestDatabaseManager(unittest.TestCase):
 
         self.assertEqual(len(sent_plan["steps"]), 2, "Query plan should have two steps (Fetch and Traverse).")
         self.assertEqual(sent_plan["steps"][0]["Fetch"]["id"], socrates_uuid, "The Fetch step must use the correct UUID from the cache.")
-        self.assertEqual(sent_plan["steps"][1]["Traverse"]["relationship_type"], "IS_A", "The Traverse step must use the correct relationship.")
+        rel_type_value = RelationshipType["IS_A"].value
+        self.assertEqual(sent_plan["steps"][1]["Traverse"]["rel_type"], rel_type_value, "The Traverse step must use the correct relationship.")
         
         # Verify the final result was processed correctly
         self.assertEqual(results, ["Man"])

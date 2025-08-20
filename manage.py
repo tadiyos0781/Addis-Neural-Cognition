@@ -15,7 +15,7 @@ os.environ['PATH'] = "/root/.cargo/bin:" + os.environ.get('PATH', '')
 
 SERVICES: Dict[str, Dict[str, Any]] = {
     "redis": {"command": ["redis-server", "--port", "6379", "--daemonize", "no"], "cwd": "/"},
-    "logical_engine": {"command": [os.path.join(BASE_DIR, "rust_engine", "target", "release", "logical_engine")], "cwd": BASE_DIR},
+    "logical_engine": {"command": [os.path.join(BASE_DIR, "rust_engine", "target", "release", "logical_engine")], "cwd": os.path.join(BASE_DIR, "rust_engine")},
     "brain_api": {"command": [sys.executable, "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"], "cwd": os.path.join(BASE_DIR, "python_app")},
 }
 # Automatically add pid and log file paths to each service

@@ -1,0 +1,186 @@
+{
+  "9e5d1cdb-e37b-43e3-b4cb-e22534f131e4": {
+    "id": "9e5d1cdb-e37b-43e3-b4cb-e22534f131e4",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "s"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "df141c63-87c2-4953-98d2-98a1f1cf6d2d": {
+    "id": "df141c63-87c2-4953-98d2-98a1f1cf6d2d",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "t"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "ec9cd888-f94f-47f4-8b58-ce785110ae4e": {
+    "id": "ec9cd888-f94f-47f4-8b58-ce785110ae4e",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "w"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "830f4051-b935-412d-adac-60ff1a43ba76": {
+    "id": "830f4051-b935-412d-adac-60ff1a43ba76",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "o"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "aed8d641-0b60-45dd-a183-3dfe900efdc3": {
+    "id": "aed8d641-0b60-45dd-a183-3dfe900efdc3",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "e"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "99b8db9f-0ee2-4a7b-875e-c96811446f25": {
+    "id": "99b8db9f-0ee2-4a7b-875e-c96811446f25",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "r"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "837fea3c-24f8-41cd-8e65-cc5ceca1d9d9": {
+    "id": "837fea3c-24f8-41cd-8e65-cc5ceca1d9d9",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "99cbd6d8-5c05-4dd9-9dec-4b955464e0f4": {
+    "id": "99cbd6d8-5c05-4dd9-9dec-4b955464e0f4",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "d"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "6b3d4177-8c56-4e27-b0f0-3dcef9529167": {
+    "id": "6b3d4177-8c56-4e27-b0f0-3dcef9529167",
+    "label": "Word",
+    "significance": 1.0,
+    "access_timestamp": 1755729377,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "test_word"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": [
+      {
+        "target_id": "837fea3c-24f8-41cd-8e65-cc5ceca1d9d9",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "99cbd6d8-5c05-4dd9-9dec-4b955464e0f4",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "aed8d641-0b60-45dd-a183-3dfe900efdc3",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "830f4051-b935-412d-adac-60ff1a43ba76",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "99b8db9f-0ee2-4a7b-875e-c96811446f25",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "9e5d1cdb-e37b-43e3-b4cb-e22534f131e4",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "df141c63-87c2-4953-98d2-98a1f1cf6d2d",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      },
+      {
+        "target_id": "ec9cd888-f94f-47f4-8b58-ce785110ae4e",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755729377
+      }
+    ]
+  }
+}

@@ -192,12 +192,14 @@ class TestMain(unittest.TestCase):
         self.mock_db_manager_instance.update_prototype_with_label.assert_called_once_with(prototype_id=mock_label_request["prototype_id"], name=mock_label_request["name"], description=mock_label_request["description"])
 
     def test_define_disease(self):
-        mock_disease_definition = {"name": "LogicRot", "symptoms": ["confusion"], "cure_plan": "medication_x"}
+        from models import DiseaseDefinition, Symptom, Cause, Treatment
+        mock_disease_definition_data = {"name": "LogicRot", "description": "Test disease", "severity": 0.5, "stages": 1, "symptoms": [{"vital_name": "neural_coherence", "effect_formula": "-0.02 * stage"}], "causes": [{"error_type": "TEST_ERROR"}], "treatments": [{"medication_name": "TestMedication"}]}
+        mock_disease_definition = DiseaseDefinition(**mock_disease_definition_data)
         self.mock_db_manager_instance.define_new_disease.return_value = True
 
-        response = self.client.post("/health/define-disease", json=mock_disease_definition)
+        response = self.client.post("/health/define-disease", json=mock_disease_definition.model_dump())
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"New disease protocol '{mock_disease_definition['name']}' successfully defined and stored."})
+        self.assertEqual(response.json(), {"message": f"New disease protocol \'{mock_disease_definition.name}\' successfully defined and stored."})
         self.mock_db_manager_instance.define_new_disease.assert_called_once_with(mock_disease_definition)
 
     def test_medicate(self):

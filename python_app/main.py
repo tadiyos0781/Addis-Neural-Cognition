@@ -9,7 +9,6 @@ from prometheus_fastapi_instrumentator import Instrumentator
 
 # --- Core AGI Component Imports ---
 from db_interface import DatabaseManager
-from cerebellum import cerebellum_formatter
 from truth_recognizer import truth_recognizer
 from heart.orchestrator import HeartOrchestrator
 from heart.crystallizer import EmotionCrystallizer
@@ -75,19 +74,22 @@ async def startup_event():
     emotion_crystallizer = EmotionCrystallizer(db_manager)
     heart_orchestrator = HeartOrchestrator(db_manager, emotion_crystallizer)
     health_manager = HealthManager(db_manager)
-    priority_learning_queue = Queue()
-    imm = InternalMonologueModeler()
+    prifrom cerebellum import Cerebellum
+
+# ... (other imports)
+
     expression_protocol = UnifiedExpressionProtocol()
-    
+    cerebellum_instance = Cerebellum(expression_protocol)
+
     soul = SoulOrchestrator(
         db_manager=db_manager, health_manager=health_manager,
         heart_orchestrator=heart_orchestrator,
         emotion_crystallizer=emotion_crystallizer,
         priority_learning_queue=priority_learning_queue,
         truth_recognizer=truth_recognizer, imm_instance=imm,
-        expression_protocol_instance=expression_protocol
-    )
-    app_state["soul"] = soul
+        expression_protocol_instance=expression_protocol,
+        cerebellum_instance=cerebellum_instance
+    )app_state["soul"] = soul
     
     logger.info("Starting the Soul's main life cycle...")
     asyncio.create_task(soul.live())
