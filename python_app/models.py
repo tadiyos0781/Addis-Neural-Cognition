@@ -60,7 +60,7 @@ class StructuredTriple(BaseModel):
         object_id = name_to_uuid_cache.setdefault(self.object, str(uuid.uuid4()))
         
         relationship_value = self.relationship.upper()
-        if relationship_value not in RelationshipType._value2member_map_:
+        if relationship_value not in [member.value for member in RelationshipType]:
             relationship_value = RelationshipType.HAS_PROPERTY.value
             
         current_time = int(time.time())
