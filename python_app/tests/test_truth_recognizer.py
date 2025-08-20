@@ -29,7 +29,7 @@ class TestTruthRecognizer(unittest.TestCase):
         mock_soup_instance.get_text.return_value = "Test content."
         MockBeautifulSoup.return_value = mock_soup_instance
 
-        content = self.truth_recognizer._fetch_web_content("http://example.com")
+        content = self.truth_recognizer.search_and_extract_text("http://example.com")
         self.assertEqual(content, "Test content.")
         mock_requests_get.assert_called_once_with("http://example.com", timeout=5)
         MockBeautifulSoup.assert_called_once_with(mock_response.text, "html.parser")
@@ -39,7 +39,7 @@ class TestTruthRecognizer(unittest.TestCase):
         """Test fetching web content with a failed request."""
         mock_requests_get.side_effect = Exception("Connection error")
 
-        content = self.truth_recognizer._fetch_web_content("http://example.com")
+        content = self.truth_recognizer.search_and_extract_text("http://example.com")
         self.assertIsNone(content)
 
     def test_text_to_triples_simple(self):
@@ -66,7 +66,7 @@ class TestTruthRecognizer(unittest.TestCase):
         mock_doc.sents = [mock_sent]
         self.mock_nlp.return_value = mock_doc
 
-        triples = self.truth_recognizer._text_to_triples("Socrates is a man.")
+        triples = self.truth_recognizer.text_to_triples("Socrates is a man.")
         self.assertEqual(len(triples), 1)
         self.assertIsInstance(triples[0], StructuredTriple)
         self.assertEqual(triples[0].subject, "Socrates")
@@ -85,7 +85,7 @@ class TestTruthRecognizer(unittest.TestCase):
         mock_doc.sents = [mock_sent]
         self.mock_nlp.return_value = mock_doc
 
-        triples = self.truth_recognizer._text_to_triples("Hello world!")
+        triples = self.truth_recognizer.text_to_triples("Hello world!")
         self.assertEqual(len(triples), 0)
 
     @patch('truth_recognizer.requests.get')
@@ -121,7 +121,7 @@ class TestTruthRecognizer(unittest.TestCase):
             StructuredTriple(subject="Socrates", relationship="WAS", object="philosopher")
         ])
 
-        triples = self.truth_recognizer.search_and_extract("Socrates")
+        triples = self.truth_recognizer.investigate("Socrates")
         self.assertEqual(len(triples), 1)
         self.assertEqual(triples[0].subject, "Socrates")
         self.assertEqual(triples[0].relationship, "WAS")
@@ -132,7 +132,7 @@ class TestTruthRecognizer(unittest.TestCase):
         """Test searching and extracting with failed requests."""
         mock_requests_get.side_effect = Exception("Network error")
 
-        triples = self.truth_recognizer.search_and_extract("Socrates")
+        triples = self.truth_recognizer.investigate("Socrates")
         self.assertEqual(len(triples), 0)
 
 if __name__ == '__main__':
