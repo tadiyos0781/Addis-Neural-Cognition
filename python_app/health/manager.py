@@ -72,8 +72,8 @@ class HealthManager:
         # as it requires disease severity from NLSE, which is a later integration step.
 
         if disease_id not in self.active_disease_ids:
-            self.active_disease_ids.append(disease_id)
-            logger.warning(f"HEALTH ALERT: AGI has been infected with disease '{disease_name}' (ID: {disease_id}).")
+            self.active_disease_ids.add(disease_id)
+            logger.warning(f"HEALTH ALERT: AGI has been infected with disease \'{disease_name}\' (ID: {disease_id}).")
         else:
             logger.info(f"HEALTH INFO: AGI is already suffering from disease '{disease_name}'.")
 
@@ -107,15 +107,12 @@ class HealthManager:
     # Corrected: Refactor cure, vaccinate to use IDs/names as planned
     def cure_disease(self, disease_id: str) -> bool:
         """Removes a disease from the active list."""
-        initial_count = len(self.active_disease_ids)
-        # Use a list comprehension to filter out the disease by ID
-        self.active_disease_ids = [d for d in self.active_disease_ids if d != disease_id]
-        
-        if len(self.active_disease_ids) < initial_count:
-            logger.warning(f"CURED: AGI has been cured of disease ID '{disease_id}'.")
+        if disease_id in self.active_disease_ids:
+            self.active_disease_ids.discard(disease_id)
+            logger.warning(f"CURED: AGI has been cured of disease ID \'{disease_id}\'.")
             return True
         else:
-            logger.warning(f"CURE FAILED: Disease ID '{disease_id}' not found in active diseases.")
+            logger.warning(f"CURE FAILED: Disease ID \'{disease_id}\' not found in active diseases.")
             return False
 
     def vaccinate(self, disease_name: str): # Parameter remains disease_name for lookup in immunities set
