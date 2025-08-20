@@ -92,7 +92,7 @@ class HealthManager:
         
         # For each active disease, get its protocol and apply symptoms
         for disease_id in self.active_disease_ids:
-            symptoms = db_manager.get_symptoms_for_disease(disease_id)
+            symptoms = self.db_manager.get_symptoms_for_disease(disease_id)
             if symptoms:
                 for symptom in symptoms:
                     try:
