@@ -1,0 +1,8 @@
+5898:C 20 Aug 2025 18:25:49.217 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+5898:C 20 Aug 2025 18:25:49.217 # Redis version=6.0.16, bits=64, commit=00000000, modified=0, pid=5898, just started
+5898:C 20 Aug 2025 18:25:49.217 # Configuration loaded
+5898:M 20 Aug 2025 18:25:49.217 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+5898:M 20 Aug 2025 18:25:49.218 * Running mode=standalone, port=6379.
+5898:M 20 Aug 2025 18:25:49.218 # Server initialized
+5898:M 20 Aug 2025 18:25:49.218 # WARNING overcommit_memory is set to 0! Background save may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+5898:M 20 Aug 2025 18:25:49.218 * Ready to accept connections

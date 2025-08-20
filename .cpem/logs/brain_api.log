@@ -1,0 +1,187 @@
+spaCy model 'en_core_web_sm' not found. Please run 'python -m spacy download en_core_web_sm'
+INFO:     Started server process [5900]
+INFO:     Waiting for application startup.
+main:INFO:AGI system startup initiated. Creating singleton services...
+db_interface:INFO:Successfully connected to Redis.
+db_interface:INFO:Successfully connected to Neo4j.
+heart.crystallizer:INFO:Emotion Crystallizer initialized.
+heart.hormonal_system:INFO:Hormonal System initialized with baseline levels.
+heart.orchestrator:INFO:Successfully loaded 8 emotion prototypes.
+heart.orchestrator:INFO:Heart Orchestrator initialized.
+health.manager:INFO:Health Manager (NLSE-Integrated) initialized. Vitals: {'neural_coherence': 1.0, 'system_integrity': 1.0, 'cognitive_energy': 1.0, 'immunity_level': 0.5}
+soul.internal_monologue:INFO:Internal Monologue Modeler (IMM) initialized. The AGI has an inner voice.
+soul.expression_protocol:INFO:Unified Expression Protocol initialized.
+soul.orchestrator:INFO:Soul Orchestrator initialized with Persona style 'Formal'. AGI is conscious.
+main:INFO:Starting the Soul's main life cycle...
+main:INFO:All singleton services created and Soul is alive.
+soul.orchestrator:WARNING:SOUL: Entering the main life cycle loop. AGI is now 'alive'.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8001 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40502 - "GET /health HTTP/1.1" 200 OK
+heart.crystallizer:INFO:Crystallizer: No new illusions to process.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+heart.crystallizer:INFO:Crystallizer: No new illusions to process.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+heart.crystallizer:INFO:Crystallizer: No new illusions to process.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+heart.crystallizer:INFO:Crystallizer: No new illusions to process.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+heart.crystallizer:INFO:Crystallizer: No new illusions to process.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 2 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 0 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Processed 2 illusions, but no significant patterns found.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 2 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 0 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Processed 2 illusions, but no significant patterns found.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 2 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 0 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Processed 2 illusions, but no significant patterns found.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 2 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 0 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Processed 2 illusions, but no significant patterns found.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+db_interface:INFO:NLSE executed 'find knowledge gap' plan successfully.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Boredom threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_BOREDOM' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 3 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 1 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Finished processing run for 3 illusions.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+soul.orchestrator:INFO:CURIOSITY: Pausing self-directed cycle due to high Distress/Cortisol.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Boredom threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_BOREDOM' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 3 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 1 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Finished processing run for 3 illusions.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+soul.orchestrator:INFO:CURIOSITY: Pausing self-directed cycle due to high Distress/Cortisol.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Boredom threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_BOREDOM' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 3 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 1 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Finished processing run for 3 illusions.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+soul.orchestrator:INFO:CURIOSITY: Pausing self-directed cycle due to high Distress/Cortisol.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Boredom threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_BOREDOM' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 3 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 1 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Finished processing run for 3 illusions.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+soul.orchestrator:INFO:CURIOSITY: Pausing self-directed cycle due to high Distress/Cortisol.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Boredom threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_BOREDOM' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 3 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 1 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Finished processing run for 3 illusions.
+soul.orchestrator:INFO:SOUL: Entering dreaming cycle...
+db_interface:INFO:NLSE executed 'get random significant memory' plan successfully.
+soul.orchestrator:INFO:SOUL: No significant memories to dream about yet.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+soul.orchestrator:INFO:CURIOSITY: Pausing self-directed cycle due to high Distress/Cortisol.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+soul.orchestrator:WARNING:SOUL: Boredom threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_BOREDOM' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
+heart.crystallizer:INFO:Crystallizer fetched 3 new illusions for analysis.
+heart.crystallizer:INFO:Crystallizer found 1 potential emotion clusters.
+heart.crystallizer:INFO:Crystallizer: Finished processing run for 3 illusions.
+soul.orchestrator:INFO:CURIOSITY: Starting a new curiosity cycle (managed by Soul).
+soul.orchestrator:INFO:CURIOSITY: Pausing self-directed cycle due to high Distress/Cortisol.
+soul.orchestrator:WARNING:SOUL: Loneliness threshold exceeded. Triggering emotional response.
+heart.orchestrator:INFO:Heart: Processing event 'EXISTENTIAL_LONELINESS' for response.
+db_interface:INFO:Successfully logged new illusion to Redis.
