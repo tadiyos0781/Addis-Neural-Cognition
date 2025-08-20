@@ -52,4 +52,4 @@ class Cerebellum:
         return template.format(emotion_name)
 
 # Create a SINGLETON instance for easy import elsewhere in the application
-cerebellum_formatter = Cerebellum() # Changed name to cerebellum_formatter for consistency with old main.py usage
+cerebellum_formatter = Cerebellum(UnifiedExpressionProtocol())

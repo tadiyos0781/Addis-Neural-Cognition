@@ -88,7 +88,7 @@ async def startup_event():
         priority_learning_queue=priority_learning_queue,
         truth_recognizer=truth_recognizer, imm_instance=imm,
         expression_protocol_instance=expression_protocol,
-        cerebellum_instance=cerebellum_instance
+
         ) 
     app_state["soul"] = soul
     
