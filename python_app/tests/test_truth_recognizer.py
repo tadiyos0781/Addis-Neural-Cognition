@@ -29,10 +29,10 @@ class TestTruthRecognizer(unittest.TestCase):
         mock_soup_instance.get_text.return_value = "Test content."
         MockBeautifulSoup.return_value = mock_soup_instance
 
-        content = self.truth_recognizer.search_and_extract_text("http://example.com")
+        content = self.truth_recognizer.search_and_extract_text("Test Topic")
         self.assertEqual(content, "Test content.")
-        mock_requests_get.assert_called_once_with("http://example.com", timeout=5)
-        MockBeautifulSoup.assert_called_once_with(mock_response.text, "html.parser")
+        mock_requests_get.assert_called_once_with("https://en.wikipedia.org/wiki/Test_Topic", headers={'User-Agent': 'AgileMind/0.1 (agile.mind.project; cool@example.com)'}, timeout=10)
+        MockBeautifulSoup.assert_called_once_with(mock_response.content, "html.parser")
 
     @patch('truth_recognizer.requests.get')
     def test_fetch_web_content_failure(self, mock_requests_get):

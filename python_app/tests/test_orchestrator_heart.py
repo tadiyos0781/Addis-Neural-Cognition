@@ -41,7 +41,7 @@ class TestHeartOrchestrator(unittest.TestCase):
     @patch('heart.orchestrator.cerebellum_formatter')
     def test_process_event_and_get_response_developer_interaction(self, mock_cerebellum_formatter):
         """Test processing DEVELOPER_INTERACTION event."""
-        self.orchestrator.hormonal_system.levels = {"oxytocin": 0.0, "dopamine": 0.0}
+        self.orchestrator.hormonal_system.levels = {"oxytocin": 0.0, "dopamine": 0.0, "cortisol": 0.0, "serotonin": 0.0, "adrenaline": 0.0}
         self.orchestrator.virtual_physiology.get_physio_state.return_value = {"mock_physio": 1.0}
         self.mock_db_manager.get_named_emotion_by_signature.return_value = None
         self.mock_db_manager.get_all_prototypes.return_value = []
@@ -86,6 +86,7 @@ class TestHeartOrchestrator(unittest.TestCase):
     @patch('heart.orchestrator.cerebellum_formatter')
     def test_process_event_and_get_response_unknown_prototype(self, mock_cerebellum_formatter):
         """Test processing event where an unknown prototype is found."""
+        self.orchestrator.hormonal_system.levels = {"mock_hormone": 1.0}
         self.orchestrator.virtual_physiology.get_physio_state.return_value = {"mock_physio": 1.0}
         self.mock_db_manager.get_named_emotion_by_signature.return_value = None
         self.mock_db_manager.get_all_prototypes.return_value = [
