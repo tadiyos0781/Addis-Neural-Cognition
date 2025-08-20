@@ -20,13 +20,18 @@ class TestSoulOrchestrator(unittest.TestCase):
         self.mock_health_manager = MagicMock(spec=HealthManager)
         self.mock_internal_monologue_modeler = MagicMock(spec=InternalMonologueModeler)
         self.mock_expression_protocol = MagicMock(spec=UnifiedExpressionProtocol)
+        self.mock_priority_learning_queue = MagicMock()
+        self.mock_truth_recognizer = MagicMock()
 
         self.soul_orchestrator = SoulOrchestrator(
             db_manager=self.mock_db_manager,
-            heart_orchestrator=self.mock_heart_orchestrator,
             health_manager=self.mock_health_manager,
-            internal_monologue_modeller=self.mock_internal_monologue_modeler,
-            expression_protocol=self.mock_expression_protocol
+            heart_orchestrator=self.mock_heart_orchestrator,
+            emotion_crystallizer=MagicMock(),
+            priority_learning_queue=self.mock_priority_learning_queue,
+            truth_recognizer=self.mock_truth_recognizer,
+            imm_instance=self.mock_internal_monologue_modeler,
+            expression_protocol_instance=self.mock_expression_protocol
         )
 
     @patch('soul.orchestrator.time.sleep', return_value=None) # Mock sleep to speed up tests
