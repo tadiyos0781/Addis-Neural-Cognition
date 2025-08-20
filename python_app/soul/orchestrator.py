@@ -23,6 +23,7 @@ class SoulOrchestrator:
                  priority_learning_queue: 'Queue', truth_recognizer: 'TruthRecognizer',
                  imm_instance: 'InternalMonologueModeler', expression_protocol_instance: 'UnifiedExpressionProtocol'):
 
+
         self.last_interaction_time: float = time.time()
         self.last_new_fact_time: float = time.time()
         self.loneliness_threshold: int = 300
