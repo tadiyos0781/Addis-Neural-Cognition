@@ -59,7 +59,7 @@ class StructuredTriple(BaseModel):
         subject_id = name_to_uuid_cache.setdefault(self.subject, str(uuid.uuid4()))
         object_id = name_to_uuid_cache.setdefault(self.object, str(uuid.uuid4()))
         
-        relationship_value = self.relationship.upper()
+        relationship_value = self.relationship.title()
         if relationship_value not in [member.value for member in RelationshipType]:
             relationship_value = RelationshipType.HAS_PROPERTY.value
             

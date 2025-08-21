@@ -35,12 +35,11 @@ class TestDatabaseManager(unittest.TestCase):
         self.mock_requests.post.return_value = mock_response
 
         self.db_manager = DatabaseManager()
+
         self.db_manager.name_to_uuid_cache = {}
 
-    def tearDown(self):
-        self.db_manager.close()
-
     def test_init_connections(self):
+        # The connections are established in the setUp method, so we just need to assert the calls.
         self.assertIsNotNone(self.db_manager.neo4j_driver)
         self.assertIsNotNone(self.db_manager.redis_client)
         self.mock_neo4j_driver.verify_connectivity.assert_called_once()
@@ -136,5 +135,4 @@ class TestDatabaseManager(unittest.TestCase):
             self.db_manager.query_fact(subject, relationship)
 if __name__ == '__main__':
     unittest.main()
-
 

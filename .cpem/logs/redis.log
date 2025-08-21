@@ -1,5 +1,11 @@
-7220:C 20 Aug 2025 22:08:36.679 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
-7220:C 20 Aug 2025 22:08:36.679 # Redis version=6.0.16, bits=64, commit=00000000, modified=0, pid=7220, just started
-7220:C 20 Aug 2025 22:08:36.679 # Configuration loaded
-7220:M 20 Aug 2025 22:08:36.679 * Increased maximum number of open files to 10032 (it was originally set to 1024).
-7220:M 20 Aug 2025 22:08:36.680 # Could not create server TCP listening socket *:6379: bind: Address already in use
+2203:C 20 Aug 2025 22:56:07.417 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+2203:C 20 Aug 2025 22:56:07.417 # Redis version=6.0.16, bits=64, commit=00000000, modified=0, pid=2203, just started
+2203:C 20 Aug 2025 22:56:07.417 # Configuration loaded
+2203:M 20 Aug 2025 22:56:07.418 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+2203:M 20 Aug 2025 22:56:07.418 * Running mode=standalone, port=6379.
+2203:M 20 Aug 2025 22:56:07.419 # Server initialized
+2203:M 20 Aug 2025 22:56:07.419 # WARNING overcommit_memory is set to 0! Background save may fail under low memory condition. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+2203:M 20 Aug 2025 22:56:07.419 * Ready to accept connections
+2203:signal-handler (1755745010) Received SIGTERM scheduling shutdown...
+2203:M 20 Aug 2025 22:56:50.044 # User requested shutdown...
+2203:M 20 Aug 2025 22:56:50.044 # Redis is now ready to exit, bye bye...
