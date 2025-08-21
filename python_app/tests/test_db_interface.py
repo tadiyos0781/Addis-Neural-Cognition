@@ -29,7 +29,10 @@ class TestDatabaseManager(unittest.TestCase):
 
         # Mock requests for NLSE interaction
         self.mock_requests = mock_requests
-        self.mock_requests.post.return_value.json.return_value = {'success': True, 'atoms': []}
+        mock_response = MagicMock()
+        mock_response.json.return_value = {'success': True, 'atoms': []}
+        mock_response.raise_for_status.return_value = None
+        self.mock_requests.post.return_value = mock_response
 
         self.db_manager = DatabaseManager()
         self.db_manager.name_to_uuid_cache = {}
