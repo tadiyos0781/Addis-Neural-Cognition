@@ -35,8 +35,8 @@ class TestDatabaseManager(unittest.TestCase):
         self.mock_requests.post.return_value = mock_response
 
         self.db_manager = DatabaseManager()
-
         self.db_manager.name_to_uuid_cache = {}
+        self.db_manager.requests = self.mock_requests # Inject the mocked requests object
 
     def test_init_connections(self):
         # The connections are established in the setUp method, so we just need to assert the calls.
