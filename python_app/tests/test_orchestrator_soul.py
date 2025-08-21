@@ -72,7 +72,7 @@ class TestSoulOrchestrator:
         mock_soul_orchestrator.last_dream_cycle_time = 0  # Simulate long time since last dream cycle
         with patch.object(mock_soul_orchestrator.db_manager, 'get_random_significant_memory', return_value=[{'id': '123', 'emotional_resonance': {}, 'properties': {'name': 'test_memory'}}]) as mock_get_memory:
             with patch.object(mock_soul_orchestrator.imm, 'synthesize', return_value=MagicMock(synthesized_internal_thought='test')) as mock_synthesize:
-                await mock_soul_orchestrator._dream_cycle() # Call the specific method being tested
+                await mock_soul_orchestrator._dream_cycle(asyncio.get_running_loop()) # Call the specific method being tested
                 mock_get_memory.assert_called_once()
                 mock_synthesize.assert_called_once()
 
