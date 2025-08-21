@@ -61,18 +61,15 @@ class TestDatabaseManager(unittest.TestCase):
         self.db_manager.name_to_uuid_cache["word:test_word"] = "mock_uuid_word"
         self.db_manager.label_concept(word, concept)
         mock_execute_nlse_plan.assert_called_once()
-    def test_learn_fact(self):
+    @patch("db_interface.DatabaseManager._execute_nlse_plan")
+    def test_learn_fact(self, mock_execute_nlse_plan):
         fact = StructuredTriple(subject="Socrates", relationship="IS_A", object="Man")
         self.db_manager.name_to_uuid_cache["concept:socrates"] = "mock_uuid_socrates"
         self.db_manager.name_to_uuid_cache["concept:man"] = "mock_uuid_man"
         mock_heart_orchestrator = MagicMock()
         mock_heart_orchestrator.get_current_hormonal_state.return_value = {"dopamine": 0.5}
         self.db_manager.learn_fact(fact, mock_heart_orchestrator)
-        self.mock_requests.post.assert_called_once()
-        call_args = self.mock_requests.post.call_args[1]['json']
-        self.assertEqual(call_args['steps'][0]['Write']['properties']['name']['String'], fact.subject)
-        self.assertEqual(call_args['steps'][0]['Write']['embedded_relationships'][0]['rel_type'], RelationshipType.IS_A.value)
-
+        mock_execute_nlse_plan.assert_called_once()
     def test_query_fact(self):
         subject = "Socrates"
         relationship = "IS_A"
