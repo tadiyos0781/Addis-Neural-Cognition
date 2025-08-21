@@ -41,14 +41,13 @@ class TestSoulOrchestrator:
     @pytest.mark.asyncio
     async def test_live_loop_initial_state(self, mock_soul_orchestrator):
         """Test the live loop's initial state and basic interactions."""
-        # We need to ensure that the live loop runs at least once to check its initial state.
-        # Since `live` is an infinite loop, we'll mock its internal `_live_loop` method
-        # and call it directly.
-        with patch.object(mock_soul_orchestrator, 
-                          '_live_loop', 
-                          new_callable=AsyncMock) as mock_internal_live_loop:
-            await mock_soul_orchestrator._live_loop()
-            mock_internal_live_loop.assert_called_once()
+        # This test is primarily to ensure the orchestrator initializes correctly.
+        # The `live` method is an infinite loop and should not be directly called in a unit test
+        # without proper mocking of its internal asynchronous calls.
+        # We can assert that the orchestrator instance is created and its initial state is as expected.
+        assert mock_soul_orchestrator is not None
+        assert mock_soul_orchestrator.last_interaction_time <= time.time()
+        assert mock_soul_orchestrator.last_new_fact_time <= time.time()
 
     @pytest.mark.asyncio
     async def test_loneliness_trigger(self, mock_soul_orchestrator):
