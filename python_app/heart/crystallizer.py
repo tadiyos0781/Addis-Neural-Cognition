@@ -99,7 +99,7 @@ class EmotionCrystallizer:
         from collections import Counter
         import time # For time.time()
 
-        CRYSTALLIZE_THRESHOLD = 5 
+        CRYSTALLIZE_THRESHOLD = 2
 
         if len(cluster) < CRYSTALLIZE_THRESHOLD:
             return
