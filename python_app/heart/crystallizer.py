@@ -83,7 +83,7 @@ class EmotionCrystallizer:
         # DBSCAN parameters might need tuning for real-world data
         dbscan = DBSCAN(eps=0.5, min_samples=2) # eps: max distance, min_samples: min points in cluster
         clusters = dbscan.fit_predict(vectors)
-
+        logger.info(f"DBSCAN raw clusters: {clusters}")
         num_clusters = len(set(clusters)) - (1 if -1 in clusters else 0)
         logger.info(f"Crystallizer found {num_clusters} potential emotion clusters.")
         
