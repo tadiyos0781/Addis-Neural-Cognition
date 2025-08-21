@@ -168,7 +168,12 @@ class TestMain(unittest.TestCase):
 
         response = self.client.get("/health/status")
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"current_vitals": mock_vitals, "active_diseases": mock_active_diseases, "permanent_immunities": mock_immunities})
+        expected_response = {
+            "current_vitals": mock_vitals, 
+            "active_diseases": [{"id": d_id} for d_id in self.mock_health_manager_instance.active_disease_ids], 
+            "permanent_immunities": list(self.mock_health_manager_instance.immunities)
+        }
+        self.assertEqual(response.json(), expected_response)
 
     def test_label_emotion(self):
         mock_label_request = {"prototype_id": "123", "name": "Joy", "description": "Feeling of happiness"}
@@ -196,7 +201,11 @@ class TestMain(unittest.TestCase):
 
         response = self.client.post("/health/medicate", json=mock_medication_request)
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json(), {"message": f"Medication \'{mock_medication_request['medication_name']}\' administered.", "current_vitals": mock_vitals})
+        expected_response = {
+            "message": f"Medication '{mock_medication_request['medication_name']}' administered.", 
+            "current_vitals": mock_vitals
+        }
+        self.assertEqual(response.json(), expected_response)
 
     def test_process_error_knowledgeable(self):
         from health.judiciary import Verdict

@@ -136,6 +136,9 @@ async def learn_endpoint(
             db_manager.learn_fact(fact, heart)
             soul.record_new_fact()
             return {"message": "Fact validated and learned successfully", "fact": fact}
+    except HTTPException:
+        # Re-raise HTTPExceptions to preserve status codes
+        raise
     except (ValueError, KeyError) as e:
         raise HTTPException(status_code=400, detail=str(e))
     except ServiceUnavailable as e:
