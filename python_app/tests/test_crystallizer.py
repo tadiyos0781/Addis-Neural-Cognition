@@ -68,7 +68,9 @@ class TestEmotionCrystallizer:
             json.dumps({"timestamp": 2, "hormones": {"cortisol": 0.15}, "physio": {"heart_rate": 72}, "physio_state_signature": {"key1": 0.3, "key2": 0.4}, "event": "test_event_2"}),
             json.dumps({"timestamp": 3, "hormones": {"dopamine": 0.8}, "physio": {"heart_rate": 90}, "physio_state_signature": {"key1": 0.5, "key2": 0.6}, "event": "test_event_3"}),
             json.dumps({"timestamp": 4, "hormones": {"dopamine": 0.75}, "physio": {"heart_rate": 88}, "physio_state_signature": {"key1": 0.7, "key2": 0.8}, "event": "test_event_4"}),
-            json.dumps({"timestamp": 5, "hormones": {"cortisol": 0.9}, "physio": {"heart_rate": 120}, "physio_state_signature": {"key1": 0.9, "key2": 0.1}, "event": "test_event_5"})
+            json.dumps({"timestamp": 5, "hormones": {"cortisol": 0.9}, "physio": {"heart_rate": 120}, "physio_state_signature": {"key1": 0.9, "key2": 0.1}, "event": "test_event_5"}),
+            json.dumps({"timestamp": 6, "hormones": {"cortisol": 0.1}, "physio": {"heart_rate": 70}, "physio_state_signature": {"key1": 0.1, "key2": 0.2}, "event": "test_event_6"}),
+            json.dumps({"timestamp": 7, "hormones": {"cortisol": 0.15}, "physio": {"heart_rate": 72}, "physio_state_signature": {"key1": 0.3, "key2": 0.4}, "event": "test_event_7"})
         ]
         mock_db_manager.redis_client.rpop.side_effect = mock_illusions_raw + [None]
 
