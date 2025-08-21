@@ -91,11 +91,10 @@ class EmotionCrystallizer:
         for i, cluster_id in enumerate(clusters):
             if cluster_id != -1:
                 grouped_illusions[cluster_id].append(illusions[i])
+        
         return grouped_illusions
-        """
-        If a cluster is large enough, this creates a stable Emotion Prototype from it.
-        """
-        import uuid
+
+    def _create_prototype_from_cluster(self, cluster: List[Dict[str, Any]]):
         import numpy as np
         from collections import Counter
         import time # For time.time()
