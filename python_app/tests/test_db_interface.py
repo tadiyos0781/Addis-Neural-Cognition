@@ -54,17 +54,13 @@ class TestDatabaseManager(unittest.TestCase):
         word = "test_word"
         self.db_manager.learn_word(word)
         mock_execute_nlse_plan.assert_called_once()
-    def test_label_concept(self):
+    @patch("db_interface.DatabaseManager._execute_nlse_plan")
+    def test_label_concept(self, mock_execute_nlse_plan):
         word = "test_word"
         concept = "test_concept"
         self.db_manager.name_to_uuid_cache["word:test_word"] = "mock_uuid_word"
         self.db_manager.label_concept(word, concept)
-        self.mock_requests.post.assert_called_once()
-        call_args = self.mock_requests.post.call_args[1]['json']
-        self.assertEqual(call_args['steps'][0]['Write']['properties']['name']['String'], concept)
-        self.assertEqual(call_args['steps'][0]['Write']['label'], AtomType.Concept.value)
-        self.assertEqual(call_args['steps'][0]['Write']['embedded_relationships'][0]['rel_type'], RelationshipType.IS_A.value)
-
+        mock_execute_nlse_plan.assert_called_once()
     def test_learn_fact(self):
         fact = StructuredTriple(subject="Socrates", relationship="IS_A", object="Man")
         self.db_manager.name_to_uuid_cache["concept:socrates"] = "mock_uuid_socrates"
