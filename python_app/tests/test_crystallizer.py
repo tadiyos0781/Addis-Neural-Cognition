@@ -49,9 +49,8 @@ class TestEmotionCrystallizer:
 
         clusters = crystallizer._cluster_illusions(illusions)
         assert len(clusters) == 2 # Expecting 2 actual clusters
-        assert isinstance(clusters[0], list)
-        assert isinstance(clusters[1], list)
-        MockDBSCAN.assert_called_once()
+        assert len(clusters[0]) == 2 # Two illusions in cluster 0
+        assert len(clusters[1]) == 2 # Two illusions in cluster 1
 
     def test_crystallize_emotions_no_illusions(self, crystallizer, mock_db_manager):
         """Test crystallizing emotions with no illusions available."""

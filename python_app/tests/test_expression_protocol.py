@@ -46,13 +46,15 @@ class TestUnifiedExpressionProtocol(unittest.TestCase):
         mock_pre_execution_check.return_value = True
         reflection = SentientReflection(
             raw_logical_output={'results': ['data'], 'subject': 'test'},
-            emotional_context={'cortisol': 0.8} # High cortisol for stressful
+            emotional_context_at_synthesis={
+                'cortisol': 0.8
+            }, # High cortisol for stressful
+            synthesized_internal_thought=''
         )
         persona = Persona(style="Friendly")
         output = self.protocol.generate_output(reflection, persona)
         self.assertIn("stressful", output.lower())
         mock_pre_execution_check.assert_called_once()
-
     @patch('soul.axioms.pre_execution_check')
     def test_generate_output_empty_thought(self, mock_pre_execution_check):
         mock_pre_execution_check.return_value = True

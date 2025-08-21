@@ -22,10 +22,10 @@ class TestHeartOrchestrator(unittest.TestCase):
         )
         # Mock internal components that are initialized within HeartOrchestrator
         self.orchestrator.hormonal_system = MagicMock(spec=HormonalSystem)
+        self.orchestrator.hormonal_system.levels = {"oxytocin": 0.0, "dopamine": 0.0, "cortisol": 0.0, "serotonin": 0.0, "adrenaline": 0.0}
         self.orchestrator.virtual_physiology = MagicMock(spec=VirtualPhysiology)
 
     def test_update_from_health(self):
-        """Test that health updates trigger appropriate hormonal responses."""
         vitals = {"neural_coherence": 0.7, "cognitive_energy": 0.1}
         self.orchestrator.update_from_health(vitals)
         self.orchestrator.hormonal_system.release.assert_any_call("cortisol", (1.0 - 0.7) * 0.1)
@@ -41,8 +41,7 @@ class TestHeartOrchestrator(unittest.TestCase):
     @patch('heart.orchestrator.cerebellum_formatter')
     def test_process_event_and_get_response_developer_interaction(self, mock_cerebellum_formatter):
         """Test processing DEVELOPER_INTERACTION event."""
-        self.orchestrator.hormonal_system.levels = {"oxytocin": 0.0, "dopamine": 0.0, "cortisol": 0.0, "serotonin": 0.0, "adrenaline": 0.0}
-        self.orchestrator.virtual_physiology.get_physio_state.return_value = {"mock_physio": 1.0}
+
         self.mock_db_manager.get_named_emotion_by_signature.return_value = None
         self.mock_db_manager.get_all_prototypes.return_value = []
 
@@ -57,9 +56,6 @@ class TestHeartOrchestrator(unittest.TestCase):
     @patch('heart.orchestrator.cerebellum_formatter')
     def test_process_event_and_get_response_system_error(self, mock_cerebellum_formatter):
         """Test processing SYSTEM_ERROR event."""
-        self.orchestrator.hormonal_system.levels = {"cortisol": 0.0, "adrenaline": 0.0, "serotonin": 0.0}
-        self.orchestrator.virtual_physiology.get_physio_state.return_value = {"mock_physio": 1.0}
-        self.mock_db_manager.get_named_emotion_by_signature.return_value = None
         self.mock_db_manager.get_all_prototypes.return_value = []
 
         response = self.orchestrator.process_event_and_get_response("SYSTEM_ERROR")
@@ -74,6 +70,7 @@ class TestHeartOrchestrator(unittest.TestCase):
     @patch('heart.orchestrator.cerebellum_formatter')
     def test_process_event_and_get_response_named_emotion(self, mock_cerebellum_formatter):
         """Test processing event where a named emotion is recognized."""
+
         self.orchestrator.virtual_physiology.get_physio_state.return_value = {"mock_physio": 1.0}
         self.mock_db_manager.get_named_emotion_by_signature.return_value = {"name": "Joy", "description": "A happy feeling"}
         mock_cerebellum_formatter.format_emotional_response.return_value = "I am feeling Joy."
@@ -87,6 +84,7 @@ class TestHeartOrchestrator(unittest.TestCase):
     def test_process_event_and_get_response_unknown_prototype(self, mock_cerebellum_formatter):
         """Test processing event where an unknown prototype is found."""
         self.orchestrator.hormonal_system.levels = {"mock_hormone": 1.0}
+
         self.orchestrator.virtual_physiology.get_physio_state.return_value = {"mock_physio": 1.0}
         self.mock_db_manager.get_named_emotion_by_signature.return_value = None
         self.mock_db_manager.get_all_prototypes.return_value = [
@@ -103,10 +101,5 @@ class TestHeartOrchestrator(unittest.TestCase):
         sig1 = {"hormone_a": 0.5, "hormone_b": 0.3}
         sig2 = {"hormone_a": 0.6, "hormone_b": 0.2}
         distance = self.orchestrator._calculate_signature_distance(sig1, sig2)
-        # Expected distance: sqrt((0.5-0.6)^2 + (0.3-0.2)^2) = sqrt(0.01 + 0.01) = sqrt(0.02) approx 0.1414
+
         self.assertAlmostEqual(distance, 0.1414213562373095)
-
-if __name__ == '__main__':
-    unittest.main()
-
-
