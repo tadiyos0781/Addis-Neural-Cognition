@@ -35,16 +35,16 @@ class TestEmotionCrystallizer(unittest.TestCase):
 
         illusions = [
             {"timestamp": 1, "hormones": {"cortisol": 0.1}, "physio": {"heart_rate": 70}, "physio_state_signature": {"key1": 0.1, "key2": 0.2}},
-            {"timestamp": 2, "hormones": {"cortisol": 0.15}, "physio": {"heart_rate": 72}, "physio_state_signature": {"key1": 0.3, "key2": 0.4}},
-            {"timestamp": 3, "hormones": {"dopamine": 0.8}, "physio": {"heart_rate": 90}, "physio_state_signature": {"key1": 0.5, "key2": 0.6}},
-            {"timestamp": 4, "hormones": {"dopamine": 0.75}, "physio": {"heart_rate": 88}, "physio_state_signature": {"key1": 0.7, "key2": 0.8}},
-            {"timestamp": 5, "hormones": {"cortisol": 0.9}, "physio": {"heart_rate": 120}, "physio_state_signature": {"key1": 0.9, "key2": 1.0}}
+            {"timestamp": 2, "hormones": {"cortisol": 0.15}, "physio": {"heart_rate": 72}, "physio_state_signature": {"key1": 0.1, "key2": 0.2}},
+            {"timestamp": 3, "hormones": {"dopamine": 0.8}, "physio": {"heart_rate": 90}, "physio_state_signature": {"key1": 0.8, "key2": 0.9}},
+            {"timestamp": 4, "hormones": {"dopamine": 0.75}, "physio": {"heart_rate": 88}, "physio_state_signature": {"key1": 0.8, "key2": 0.9}},
+            {"timestamp": 5, "hormones": {"cortisol": 0.9}, "physio": {"heart_rate": 120}, "physio_state_signature": {"key1": 0.5, "key2": 0.5}}
         ]
 
         clusters = self.crystallizer._cluster_illusions(illusions)
         self.assertEqual(len(clusters), 2) # Expecting 2 actual clusters
-        self.assertIn(0, clusters)
-        self.assertIn(1, clusters)
+        self.assertIsInstance(clusters[0], list)
+        self.assertIsInstance(clusters[1], list)
         MockDBSCAN.assert_called_once()
 
     def test_crystallize_emotions_no_illusions(self):
@@ -64,7 +64,7 @@ class TestEmotionCrystallizer(unittest.TestCase):
         self.mock_db_manager.redis_client.rpop.side_effect = mock_illusions_raw + [None]
 
         mock_dbscan_instance = MockDBSCAN.return_value
-        mock_dbscan_instance.fit_predict.return_value = [0, 0, 1] # Two clusters
+        mock_dbscan_instance.fit_predict.return_value = [0, 0, 0, 1, 1, 1] # Two clusters, each meeting threshold
 
         prototypes = self.crystallizer.run()
         self.assertEqual(len(prototypes), 2) # Expecting two prototypes

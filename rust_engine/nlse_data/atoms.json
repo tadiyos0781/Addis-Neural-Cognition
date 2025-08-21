@@ -371,6 +371,21 @@
       }
     ]
   },
+  "150c95d6-7c50-4f1f-962f-3d834c50a894": {
+    "id": "150c95d6-7c50-4f1f-962f-3d834c50a894",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "7c964897-ea37-4116-9d75-699c08283800": {
     "id": "7c964897-ea37-4116-9d75-699c08283800",
     "label": "Concept",
@@ -416,6 +431,70 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "a8255af1-0d23-4f10-99c2-aca60c28a6c3": {
+    "id": "a8255af1-0d23-4f10-99c2-aca60c28a6c3",
+    "label": "Word",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "test_word"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": [
+      {
+        "target_id": "150c95d6-7c50-4f1f-962f-3d834c50a894",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "cec44fea-4c20-4f44-8790-43c0c95c50ef",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "92032588-f2fa-4e56-a8db-e4138c647ca1",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "e5305ac0-fb44-46b8-ad93-7ffdda76ae3e",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "3397bb74-9cc9-42a6-a3d1-40f58f08afc8",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "482d50f1-4745-499a-ba86-5cc1d1e94b6f",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "009b2e05-b155-4a14-8107-6371a6446966",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      },
+      {
+        "target_id": "36e8622d-0b72-48d0-8c83-f524f614ea2f",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755735728
+      }
+    ]
+  },
   "249993f4-b3b6-4ac8-b313-27a619efb1ac": {
     "id": "249993f4-b3b6-4ac8-b313-27a619efb1ac",
     "label": "Concept",
@@ -456,6 +535,21 @@
     "properties": {
       "name": {
         "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "92032588-f2fa-4e56-a8db-e4138c647ca1": {
+    "id": "92032588-f2fa-4e56-a8db-e4138c647ca1",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "e"
       }
     },
     "emotional_resonance": {},
@@ -1201,6 +1295,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "482d50f1-4745-499a-ba86-5cc1d1e94b6f": {
+    "id": "482d50f1-4745-499a-ba86-5cc1d1e94b6f",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "s"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "9bcbb223-057d-413c-837e-e68b56c98b78": {
     "id": "9bcbb223-057d-413c-837e-e68b56c98b78",
     "label": "Concept",
@@ -1903,6 +2012,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "3397bb74-9cc9-42a6-a3d1-40f58f08afc8": {
+    "id": "3397bb74-9cc9-42a6-a3d1-40f58f08afc8",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "r"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "87d6905a-2d70-4961-b9eb-11598bdcb20b": {
     "id": "87d6905a-2d70-4961-b9eb-11598bdcb20b",
     "label": "Concept",
@@ -1928,6 +2052,21 @@
     "properties": {
       "name": {
         "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "e5305ac0-fb44-46b8-ad93-7ffdda76ae3e": {
+    "id": "e5305ac0-fb44-46b8-ad93-7ffdda76ae3e",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "o"
       }
     },
     "emotional_resonance": {},
@@ -2028,6 +2167,36 @@
     "label": "Concept",
     "significance": 1.0,
     "access_timestamp": 1755734901,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "w"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "cec44fea-4c20-4f44-8790-43c0c95c50ef": {
+    "id": "cec44fea-4c20-4f44-8790-43c0c95c50ef",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "d"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "36e8622d-0b72-48d0-8c83-f524f614ea2f": {
+    "id": "36e8622d-0b72-48d0-8c83-f524f614ea2f",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
     "context_id": null,
     "state_flags": 0,
     "properties": {
@@ -3039,6 +3208,21 @@
     "properties": {
       "name": {
         "String": "o"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "009b2e05-b155-4a14-8107-6371a6446966": {
+    "id": "009b2e05-b155-4a14-8107-6371a6446966",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755735728,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "t"
       }
     },
     "emotional_resonance": {},
