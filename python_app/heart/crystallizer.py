@@ -3,9 +3,8 @@ import json
 from typing import List, Dict, Any
 
 from db_interface import db_manager
-
-# Note: numpy and sklearn will be imported within methods
-# to handle potential import errors gracefully if not installed.
+import numpy as np
+from sklearn.cluster import DBSCAN
 
 logger = logging.getLogger(__name__)
 

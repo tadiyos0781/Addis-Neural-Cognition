@@ -11,23 +11,21 @@ from heart.crystallizer import EmotionCrystallizer
 class TestEmotionCrystallizer(unittest.TestCase):
 
     def setUp(self):
-        self.mock_redis_client = MagicMock()
-        self.crystallizer = EmotionCrystallizer(redis_client=self.mock_redis_client)
-
+        self.mock_db_manager = MagicMock()
+        self.crystallizer = EmotionCrystallizer(db_manager_instance=self.mock_db_manager)
     def test_fetch_illusions(self):
         """Test fetching illusions from Redis."""
         mock_illusions = [
             json.dumps({"timestamp": 1, "hormones": {"cortisol": 0.1}, "physio": {"heart_rate": 70}}),
             json.dumps({"timestamp": 2, "hormones": {"cortisol": 0.2}, "physio": {"heart_rate": 75}})
         ]
-        self.mock_redis_client.lrange.return_value = mock_illusions
-        self.mock_redis_client.delete.return_value = None
+        self.mock_db_manager.redis_client.rpop.side_effect = mock_illusions + [None]
 
-        illusions = self.crystallizer._fetch_illusions()
+        illusions = self.crystallizer.fetch_unlabeled_illusions()
         self.assertEqual(len(illusions), 2)
         self.assertEqual(illusions[0]["hormones"]["cortisol"], 0.1)
-        self.mock_redis_client.lrange.assert_called_once_with("illusions", 0, -1)
-        self.mock_redis_client.delete.assert_called_once_with("illusions")
+        self.assertEqual(self.mock_db_manager.redis_client.rpop.call_count, 3) # 2 illusions + 1 None
+
 
     @patch('heart.crystallizer.DBSCAN')
     def test_cluster_illusions(self, MockDBSCAN):
@@ -52,11 +50,11 @@ class TestEmotionCrystallizer(unittest.TestCase):
 
     def test_crystallize_emotions_no_illusions(self):
         """Test crystallizing emotions with no illusions available."""
-        self.mock_redis_client.lrange.return_value = []
-        prototypes = self.crystallizer.crystallize_emotions()
+        self.mock_db_manager.redis_client.rpop.side_effect = [None]
+        prototypes = self.crystallizer.run()
         self.assertEqual(len(prototypes), 0)
-
-    @patch('heart.crystallizer.DBSCAN')
+        self.mock_db_manager.redis_client.rpop.assert_called_once()
+    @patch("heart.crystallizer.DBSCAN")
     def test_crystallize_emotions_with_illusions(self, MockDBSCAN):
         """Test end-to-end emotion crystallization."""
         mock_illusions_raw = [
@@ -64,19 +62,18 @@ class TestEmotionCrystallizer(unittest.TestCase):
             json.dumps({"timestamp": 2, "hormones": {"cortisol": 0.15}, "physio": {"heart_rate": 72}}),
             json.dumps({"timestamp": 3, "hormones": {"dopamine": 0.8}, "physio": {"heart_rate": 90}})
         ]
-        self.mock_redis_client.lrange.return_value = mock_illusions_raw
-        self.mock_redis_client.delete.return_value = None
+        self.mock_db_manager.redis_client.rpop.side_effect = mock_illusions_raw + [None]
 
         mock_dbscan_instance = MockDBSCAN.return_value
         mock_dbscan_instance.fit_predict.return_value = [0, 0, 1] # Two clusters
 
-        prototypes = self.crystallizer.crystallize_emotions()
+        prototypes = self.crystallizer.run()
         self.assertEqual(len(prototypes), 2) # Expecting two prototypes
-        self.assertIn('prototype_id', prototypes[0])
-        self.assertIn('representative_illusion', prototypes[0])
-        self.assertIn('member_count', prototypes[0])
-        self.mock_redis_client.lrange.assert_called_once()
-        self.mock_redis_client.delete.assert_called_once()
+        self.assertIn("prototype_id", prototypes[0])
+        self.assertIn("representative_illusion", prototypes[0])
+        self.assertIn("member_count", prototypes[0])
+        self.assertEqual(self.mock_db_manager.redis_client.rpop.call_count, len(mock_illusions_raw) + 1)
+        self.mock_db_manager.save_emotion_prototype.assert_called() # Check if save_emotion_prototype was called
         MockDBSCAN.assert_called_once()
 
 if __name__ == '__main__':
