@@ -40,7 +40,7 @@ class TestSoulOrchestrator:
 
     @pytest.mark.asyncio
     async def test_live_loop_initial_state(self, mock_soul_orchestrator):
-        """Test the live loop's initial state and basic interactions."""
+        """Test the live loop\"s initial state and basic interactions."""
         # This test is primarily to ensure the orchestrator initializes correctly.
         # The `live` method is an infinite loop and should not be directly called in a unit test
         # without proper mocking of its internal asynchronous calls.
