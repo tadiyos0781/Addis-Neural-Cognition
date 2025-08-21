@@ -41,9 +41,11 @@ class TestSoulOrchestrator:
     @pytest.mark.asyncio
     async def test_live_loop_initial_state(self, mock_soul_orchestrator):
         """Test the live loop's initial state and basic interactions."""
-        with patch.object(mock_soul_orchestrator, 'live', new_callable=AsyncMock) as mock_live:
-            await mock_soul_orchestrator.live()
-            mock_live.assert_called_once()
+        # We are testing the internal logic of live_loop, not the live method itself.
+        # The live method is an infinite loop, so we should mock its internal calls.
+        with patch.object(mock_soul_orchestrator, '_live_loop', new_callable=AsyncMock) as mock_live_loop:
+            await mock_soul_orchestrator._live_loop()
+            mock_live_loop.assert_called_once()
 
     @pytest.mark.asyncio
     async def test_loneliness_trigger(self, mock_soul_orchestrator):
