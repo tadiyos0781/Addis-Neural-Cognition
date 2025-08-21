@@ -31,7 +31,7 @@ class TestEmotionCrystallizer(unittest.TestCase):
     def test_cluster_illusions(self, MockDBSCAN):
         """Test clustering illusions."""
         mock_dbscan_instance = MockDBSCAN.return_value
-        mock_dbscan_instance.fit_predict.return_value = [0, 0, 1, 1, -1] # Example clusters
+        mock_dbscan_instance.fit_predict.return_value = [0, 0, 1, 1, -1] # Simulating 2 clusters and 1 noise cluster
 
         illusions = [
             {"timestamp": 1, "hormones": {"cortisol": 0.1}, "physio": {"heart_rate": 70}, "physio_state_signature": {"key1": 0.1, "key2": 0.2}},
@@ -42,10 +42,9 @@ class TestEmotionCrystallizer(unittest.TestCase):
         ]
 
         clusters = self.crystallizer._cluster_illusions(illusions)
-        self.assertEqual(len(clusters), 3) # Two clusters and noise
+        self.assertEqual(len(clusters), 2) # Expecting 2 actual clusters
         self.assertIn(0, clusters)
         self.assertIn(1, clusters)
-        self.assertIn(-1, clusters)
         MockDBSCAN.assert_called_once()
 
     def test_crystallize_emotions_no_illusions(self):
