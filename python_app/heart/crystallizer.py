@@ -132,7 +132,7 @@ class EmotionCrystallizer:
         }
         
         self.db_manager.save_emotion_prototype(prototype)
-
+        return prototype
     def run(self):
         """
         The main orchestration method for the agent. This is the entry point
@@ -140,17 +140,21 @@ class EmotionCrystallizer:
         """
         illusions = self.fetch_unlabeled_illusions()
 
+        prototypes = []
         if not illusions:
             logger.info("Crystallizer: No new illusions to process.")
-            return
+            return prototypes
 
         clusters = self._cluster_illusions(illusions)
         
         if not clusters:
             logger.info(f"Crystallizer: Processed {len(illusions)} illusions, but no significant patterns found.")
-            return
+            return prototypes
 
         for cluster in clusters:
-            self._create_prototype_from_cluster(cluster)
+            prototype = self._create_prototype_from_cluster(cluster)
+            if prototype:
+                prototypes.append(prototype)
             
         logger.info(f"Crystallizer: Finished processing run for {len(illusions)} illusions.")
+        return prototypes
