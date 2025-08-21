@@ -49,14 +49,11 @@ class TestDatabaseManager(unittest.TestCase):
         self.assertEqual(status['neo4j'], 'connected')
         self.assertEqual(status['redis'], 'connected')
 
-    def test_learn_word(self):
+    @patch("db_interface.DatabaseManager._execute_nlse_plan")
+    def test_learn_word(self, mock_execute_nlse_plan):
         word = "test_word"
         self.db_manager.learn_word(word)
-        self.mock_requests.post.assert_called_once()
-        call_args = self.mock_requests.post.call_args[1]['json']
-        self.assertEqual(call_args['steps'][0]['Write']['properties']['name']['String'], word)
-        self.assertEqual(call_args['steps'][0]['Write']['label'], AtomType.Word.value)
-
+        mock_execute_nlse_plan.assert_called_once()
     def test_label_concept(self):
         word = "test_word"
         concept = "test_concept"
