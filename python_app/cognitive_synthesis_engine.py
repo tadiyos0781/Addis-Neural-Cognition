@@ -61,6 +61,6 @@ class CognitiveSynthesisEngine:
             # If not contradicted, add it to the list of facts to learn.
             # Future logic for reinforcement and inference would go here.
             final_triples_to_learn.append(prop)
-
+            logger.info(f"CSE: No contradiction found for proposition: {prop}.")
         return final_triples_to_learn
 
