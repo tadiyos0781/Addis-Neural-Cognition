@@ -77,8 +77,7 @@ async def startup_event():
     from cerebellum import Cerebellum
     from cognitive_synthesis_engine import CognitiveSynthesisEngine
 
-    cognitive_synthesis_engine_instance = CognitiveSynthesisEngine(db_manager=db_manager)
-
+    cognitive_synthesis_engine_instance = CognitiveSynthesisEngine(db_manager=db_manager, truth_recognizer=truth_recognizer)
     # Create missing variables
     priority_learning_queue = Queue()
     imm = InternalMonologueModeler()

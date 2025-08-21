@@ -3,6 +3,7 @@ import logging
 from typing import List
 from models import StructuredTriple
 from db_interface import db_manager
+from truth_recognizer import TruthRecognizer
 
 logger = logging.getLogger(__name__)
 
@@ -11,8 +12,9 @@ class CognitiveSynthesisEngine:
     Transforms raw text into validated, interconnected knowledge for the NLSE.
     This is the "thinking" part of the learning process.
     """
-    def __init__(self, db_manager):
+    def __init__(self, db_manager, truth_recognizer):
         self.db_manager = db_manager
+        self.truth_recognizer = truth_recognizer
         logger.info("Cognitive Synthesis Engine initialized.")
         # In the future, you might load more advanced NLP models here.
 
@@ -36,9 +38,8 @@ class CognitiveSynthesisEngine:
         # This is a placeholder. You would replace this with a more advanced
         # NLP model for semantic role labeling, etc.
         # For now, it can just be a simple wrapper around the old logic.
-        from truth_recognizer import truth_recognizer
-        return truth_recognizer.text_to_triples(text)
 
+        return self.truth_recognizer.text_to_triples(text)
     def _reconcile_knowledge(self, propositions: List[StructuredTriple]) -> List[StructuredTriple]:
         final_triples_to_learn = []
         for prop in propositions:
