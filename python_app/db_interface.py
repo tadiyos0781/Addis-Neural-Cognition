@@ -117,7 +117,7 @@ class DatabaseManager:
     def _execute_nlse_plan(self, plan: dict, operation_name: str) -> dict:
         """A centralized helper for sending execution plans to the NLSE."""
         # This is the corrected, hardcoded URL for the Colab environment.
-        nlse_url = "http://127.0.0.1:8000/nlse/execute-plan"
+        nlse_url = os.environ.get("NLSE_URL", "http://127.0.0.1:8000/nlse/execute-plan")
         try:
             response = requests.post(nlse_url, json=plan, timeout=10)
             response.raise_for_status()
