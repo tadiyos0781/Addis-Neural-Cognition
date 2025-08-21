@@ -36,7 +36,13 @@ class TestDatabaseManager(unittest.TestCase):
 
         self.db_manager = DatabaseManager()
         self.db_manager.name_to_uuid_cache = {}
-        self.db_manager._execute_nlse_plan = MagicMock(return_value={'success': True, 'atoms': []}) # Mock the internal method directly
+        self.db_manager._execute_nlse_plan = MagicMock(return_value={
+            'success': True,
+            'atoms': [
+                {'id': 'obj_uuid', 'label': 'Concept', 'properties': {'name': {'String': 'Man'}}},
+                {'id': 'obj_uuid2', 'label': 'Concept', 'properties': {'name': {'String': 'Mortal'}}}
+            ]
+        })
 
     def test_init_connections(self):
         # The connections are established in the setUp method, so we just need to assert the calls.
