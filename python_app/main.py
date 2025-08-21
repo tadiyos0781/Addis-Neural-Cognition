@@ -75,6 +75,9 @@ async def startup_event():
     heart_orchestrator = HeartOrchestrator(db_manager, emotion_crystallizer)
     health_manager = HealthManager(db_manager)
     from cerebellum import Cerebellum
+    from cognitive_synthesis_engine import CognitiveSynthesisEngine
+
+    cognitive_synthesis_engine_instance = CognitiveSynthesisEngine(db_manager=db_manager)
 
     # Create missing variables
     priority_learning_queue = Queue()

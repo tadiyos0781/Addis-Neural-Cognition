@@ -11,7 +11,8 @@ class CognitiveSynthesisEngine:
     Transforms raw text into validated, interconnected knowledge for the NLSE.
     This is the "thinking" part of the learning process.
     """
-    def __init__(self):
+    def __init__(self, db_manager):
+        self.db_manager = db_manager
         logger.info("Cognitive Synthesis Engine initialized.")
         # In the future, you might load more advanced NLP models here.
 
@@ -43,7 +44,7 @@ class CognitiveSynthesisEngine:
         for prop in propositions:
             # Contradiction Check
             # This is a simplified query. A real implementation would be more complex.
-            existing_knowledge = db_manager.query_fact(subject=prop.subject, relationship_type="IS_NOT_A")
+            existing_knowledge = self.db_manager.query_fact(subject=prop.subject, relationship_type="IS_NOT_A")
             
             is_contradicted = any(obj == prop.object for obj in existing_knowledge)
 
@@ -57,6 +58,3 @@ class CognitiveSynthesisEngine:
             final_triples_to_learn.append(prop)
             
         return final_triples_to_learn
-
-# Singleton instance
-cognitive_synthesis_engine = CognitiveSynthesisEngine()
