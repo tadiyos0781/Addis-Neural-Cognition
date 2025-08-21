@@ -162,16 +162,18 @@ class TestMain(unittest.TestCase):
         mock_vitals = {"neural_coherence": 0.9}
         mock_active_diseases = [{"id": "disease1"}]
         mock_immunities = ["immunity1"]
-        self.mock_health_manager_instance.get_vitals.return_value = mock_vitals
-        self.mock_health_manager_instance.active_disease_ids = ["disease1"]
-        self.mock_health_manager_instance.immunities = {"immunity1"}
+        
+        # Configure the mock health manager through the soul orchestrator
+        self.mock_soul_orchestrator_instance.health_manager.get_vitals.return_value = mock_vitals
+        self.mock_soul_orchestrator_instance.health_manager.active_disease_ids = ["disease1"]
+        self.mock_soul_orchestrator_instance.health_manager.immunities = {"immunity1"}
 
         response = self.client.get("/health/status")
         self.assertEqual(response.status_code, 200)
         expected_response = {
             "current_vitals": mock_vitals, 
-            "active_diseases": [{"id": d_id} for d_id in self.mock_health_manager_instance.active_disease_ids], 
-            "permanent_immunities": list(self.mock_health_manager_instance.immunities)
+            "active_diseases": [{"id": "disease1"}], 
+            "permanent_immunities": ["immunity1"]
         }
         self.assertEqual(response.json(), expected_response)
 
@@ -196,8 +198,10 @@ class TestMain(unittest.TestCase):
     def test_medicate(self):
         mock_medication_request = {"medication_name": "DeveloperPraise"}
         mock_vitals = {"cognitive_energy": 1.0}
-        self.mock_health_manager_instance.administer_medication.return_value = None
-        self.mock_health_manager_instance.get_vitals.return_value = mock_vitals
+        
+        # Configure the mock health manager through the soul orchestrator
+        self.mock_soul_orchestrator_instance.health_manager.administer_medication.return_value = None
+        self.mock_soul_orchestrator_instance.health_manager.get_vitals.return_value = mock_vitals
 
         response = self.client.post("/health/medicate", json=mock_medication_request)
         self.assertEqual(response.status_code, 200)
