@@ -32,6 +32,10 @@ class CognitiveSynthesisEngine:
         validated_triples = self._reconcile_knowledge(propositions)
         logger.info(f"CSE: Reconciled knowledge, resulting in {len(validated_triples)} validated triples to learn.")
 
+        # Learn validated triples via the DatabaseManager
+        for triple in validated_triples:
+            self.db_manager.learn_fact(triple)
+
         return validated_triples
 
     def _extract_propositions(self, text: str) -> List[StructuredTriple]:
@@ -57,5 +61,6 @@ class CognitiveSynthesisEngine:
             # If not contradicted, add it to the list of facts to learn.
             # Future logic for reinforcement and inference would go here.
             final_triples_to_learn.append(prop)
-            
+
         return final_triples_to_learn
+
