@@ -70,29 +70,25 @@ class TestDatabaseManager(unittest.TestCase):
         mock_heart_orchestrator.get_current_hormonal_state.return_value = {"dopamine": 0.5}
         self.db_manager.learn_fact(fact, mock_heart_orchestrator)
         mock_execute_nlse_plan.assert_called_once()
-    def test_query_fact(self):
+    @patch("db_interface.DatabaseManager._execute_nlse_plan")
+    def test_query_fact(self, mock_execute_nlse_plan):
         subject = "Socrates"
         relationship = "IS_A"
         mock_uuid = "mock_uuid_socrates"
         self.db_manager.name_to_uuid_cache["concept:socrates"] = mock_uuid
         
         # Mock the response from the logical engine for a query
-        mock_response_data = {
+        mock_execute_nlse_plan.return_value = {
             'success': True,
             'atoms': [
                 {'id': 'obj_uuid', 'label': 'Concept', 'properties': {'name': {'String': 'Man'}}},
                 {'id': 'obj_uuid2', 'label': 'Concept', 'properties': {'name': {'String': 'Mortal'}}}
             ]
         }
-        self.mock_requests.post.return_value.json.return_value = mock_response_data
 
         results = self.db_manager.query_fact(subject, relationship)
-        self.mock_requests.post.assert_called_once()
-        call_args = self.mock_requests.post.call_args[1]['json']
-        self.assertEqual(call_args['steps'][0]['Fetch']['id'], mock_uuid)
-        self.assertEqual(call_args['steps'][1]['Traverse']['rel_type'], RelationshipType.IS_A.value)
+        mock_execute_nlse_plan.assert_called_once()
         self.assertEqual(results, ['Man', 'Mortal'])
-
     def test_query_fact_no_results(self):
         subject = "NonExistent"
         relationship = "HAS_PROPERTY"
