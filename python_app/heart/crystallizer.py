@@ -98,11 +98,10 @@ class EmotionCrystallizer:
         import numpy as np
         from collections import Counter
         import time # For time.time()
-
-        CRYSTALLIZE_THRESHOLD = 2
+        CRYSTALLIZE_THRESHOLD = 7
 
         if len(cluster) < CRYSTALLIZE_THRESHOLD:
-            return
+            return None
 
         logger.info(f"Found a significant cluster with {len(cluster)} instances. Attempting to crystallize.")
         
