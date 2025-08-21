@@ -54,8 +54,9 @@ class TestSoulOrchestrator:
         mock_soul_orchestrator.last_interaction_time = 0  # Simulate long time since last interaction
         with patch.object(mock_soul_orchestrator.heart_orchestrator, 'process_event_and_get_response') as mock_process_event:
             with patch('soul.orchestrator.time.time', return_value=mock_soul_orchestrator.loneliness_threshold + 1):
-                await mock_soul_orchestrator.live()
-                mock_process_event.assert_called_with("EXISTENTIAL_LONELINESS")
+                with patch.object(mock_soul_orchestrator, '_live_loop', new_callable=AsyncMock) as mock_live_loop:
+                    await mock_soul_orchestrator._live_loop()
+                    mock_process_event.assert_called_with("EXISTENTIAL_LONELINESS")
 
     @pytest.mark.asyncio
     async def test_boredom_trigger(self, mock_soul_orchestrator):
