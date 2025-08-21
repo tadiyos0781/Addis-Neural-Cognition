@@ -36,6 +36,7 @@ class TestDatabaseManager(unittest.TestCase):
 
         self.db_manager = DatabaseManager()
         self.db_manager.name_to_uuid_cache = {}
+        self.db_manager.requests = self.mock_requests # Ensure the DatabaseManager uses the mocked requests
         self.db_manager._execute_nlse_plan = MagicMock(return_value={
             'success': True,
             'atoms': [
