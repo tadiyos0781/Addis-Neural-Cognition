@@ -38,7 +38,7 @@ class TestEmotionCrystallizer:
     def test_cluster_illusions(self, MockDBSCAN, crystallizer):
         """Test clustering illusions."""
         mock_dbscan_instance = MockDBSCAN.return_value
-        mock_dbscan_instance.fit_predict.return_value = [0, 0, 1, 1, -1] # Simulating 2 clusters and 1 noise cluster
+        mock_dbscan_instance.fit_predict.return_value = [0, 0, 0, 0, 0, 0, 0] # Simulating one cluster of size 7
 
         illusions = [
             {"timestamp": 1, "hormones": {"cortisol": 0.1}, "physio": {"heart_rate": 70}, "physio_state_signature": {"key1": 0.1, "key2": 0.2}},
@@ -75,11 +75,11 @@ class TestEmotionCrystallizer:
         mock_db_manager.redis_client.rpop.side_effect = mock_illusions_raw + [None]
 
         mock_dbscan_instance = MockDBSCAN.return_value
-        mock_dbscan_instance.fit_predict.return_value = [0, 0, 1, 1, -1] # Simulating 2 clusters and 1 noise cluster
+        mock_dbscan_instance.fit_predict.return_value = [0, 0, 0, 0, 0, 0, 0] # Simulating one cluster of size 7
 
         prototypes = crystallizer.run()
-        assert len(prototypes) == 0
+        assert len(prototypes) == 1
         assert mock_db_manager.redis_client.rpop.call_count == len(mock_illusions_raw) + 1
-        mock_db_manager.save_emotion_prototype.assert_called() # Check if save_emotion_prototype was called
+        mock_db_manager.save_emotion_prototype.assert_called_once() # Check if save_emotion_prototype was called once
         MockDBSCAN.assert_called_once()
 
