@@ -13,8 +13,8 @@ class TestCerebellum(unittest.TestCase):
 
     def setUp(self):
         self.mock_expression_protocol = MagicMock(spec=UnifiedExpressionProtocol)
+        self.mock_expression_protocol.express = MagicMock()
         self.cerebellum = Cerebellum(expression_protocol=self.mock_expression_protocol)
-
     def test_formulate_response_simple_thought(self):
         """Test formulating a simple response from a thought."""
         thought = "This is a simple thought."
