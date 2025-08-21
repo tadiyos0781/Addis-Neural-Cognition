@@ -67,6 +67,11 @@ class TestMain(unittest.TestCase):
         cls.mock_judiciary_class.return_value = cls.mock_judiciary_instance
         cls.mock_queue_class.return_value = cls.mock_queue_instance
 
+        # Make the live() method return a proper coroutine
+        async def mock_live():
+            pass
+        cls.mock_soul_orchestrator_instance.live.return_value = mock_live()
+
         # Import app and app_state after patching to ensure the patched modules are used
         from main import app, app_state, startup_event
         cls.app = app
@@ -85,7 +90,6 @@ class TestMain(unittest.TestCase):
         cls.patcher_health_manager.stop()
         cls.patcher_soul_orchestrator.stop()
         cls.patcher_truth_recognizer.stop()
-        cls.patcher_cerebellum_formatter.stop()
         cls.patcher_internal_monologue_modeler.stop()
         cls.patcher_unified_expression_protocol.stop()
         cls.patcher_emotion_crystallizer.stop()
@@ -100,7 +104,6 @@ class TestMain(unittest.TestCase):
         self.mock_health_manager_instance.reset_mock()
         self.mock_soul_orchestrator_instance.reset_mock()
         self.mock_truth_recognizer_class.reset_mock()
-        self.mock_cerebellum_formatter_class.reset_mock()
         self.mock_internal_monologue_modeler_instance.reset_mock()
         self.mock_unified_expression_protocol_instance.reset_mock()
         self.mock_emotion_crystallizer_instance.reset_mock()
