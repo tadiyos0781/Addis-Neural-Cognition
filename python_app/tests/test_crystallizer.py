@@ -13,7 +13,7 @@ from db_interface import DatabaseManager
 def mock_db_manager():
     mock_db_manager = MagicMock(spec=DatabaseManager)
     mock_db_manager.redis_client = MagicMock()
-    return mock_db_manager
+    mock_db_manager.save_emotion_prototype = MagicMock()
 @pytest.fixture
 def crystallizer(mock_db_manager):
     return EmotionCrystallizer(db_manager_instance=mock_db_manager)
@@ -72,10 +72,10 @@ class TestEmotionCrystallizer:
         mock_db_manager.redis_client.rpop.side_effect = mock_illusions_raw + [None]
 
         mock_dbscan_instance = MockDBSCAN.return_value
-        mock_dbscan_instance.fit_predict.return_value = [0, 0, 0, 0, 0] # One cluster with 5 illusions
+        mock_dbscan_instance.fit_predict.return_value = [0, 0, 1, 1, -1] # Simulating 2 clusters and 1 noise cluster
 
         prototypes = crystallizer.run()
-        assert len(prototypes) == 1 # Expecting one prototype
+        assert len(prototypes) == 2 # Expecting two prototypes
         assert "prototype_id" in prototypes[0]
         assert "representative_illusion" in prototypes[0]
         assert "member_count" in prototypes[0]
