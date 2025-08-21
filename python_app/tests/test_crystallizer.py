@@ -14,6 +14,7 @@ def mock_db_manager():
     mock_db_manager = MagicMock(spec=DatabaseManager)
     mock_db_manager.redis_client = MagicMock()
     mock_db_manager.save_emotion_prototype = MagicMock()
+    return mock_db_manager
 @pytest.fixture
 def crystallizer(mock_db_manager):
     return EmotionCrystallizer(db_manager_instance=mock_db_manager)
