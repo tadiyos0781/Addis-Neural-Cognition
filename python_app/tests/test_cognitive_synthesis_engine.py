@@ -16,13 +16,19 @@ def mock_db_manager():
     return MagicMock(spec=DatabaseManager)
 
 @pytest.fixture
-def cse(mock_db_manager):
-    return CognitiveSynthesisEngine(db_manager=mock_db_manager)
-
+def mock_truth_recognizer():
+    return MagicMock(spec=TruthRecognizer)
+@pytest.fixture
+def cse(mock_db_manager, mock_truth_recognizer):
+    return CognitiveSynthesisEngine(db_manager=mock_db_manager, truth_recognizer=mock_truth_recognizer)
 class TestCognitiveSynthesisEngine:
 
-    def test_extract_propositions_simple_sentence(self, cse):
-        """Test proposition extraction from a simple sentence."""
+    @patch("truth_recognizer.TruthRecognizer")
+    def test_extract_propositions_simple_sentence(self, MockTruthRecognizer, cse):
+        mock_tr_instance = MockTruthRecognizer.return_value
+        mock_tr_instance.text_to_triples.return_value = [
+            StructuredTriple(subject="Socrates", relationship="IS_A", object="man")
+        ]
         text = "Socrates is a man."
         propositions = cse._extract_propositions(text)
         assert isinstance(propositions, list)
@@ -32,8 +38,14 @@ class TestCognitiveSynthesisEngine:
         assert propositions[0].relationship == "IS_A"
         assert propositions[0].object == "man"
 
-    def test_extract_propositions_multiple_sentences(self, cse):
-        """Test proposition extraction from multiple sentences."""
+    @patch("truth_recognizer.TruthRecognizer")
+    def test_extract_propositions_multiple_sentences(self, MockTruthRecognizer, cse):
+        mock_tr_instance = MockTruthRecognizer.return_value
+        mock_tr_instance.text_to_triples.return_value = [
+            StructuredTriple(subject="Birds", relationship="HAS_VERB_ACTION", object="fly"),
+            StructuredTriple(subject="Fish", relationship="HAS_VERB_ACTION", object="swim"),
+            StructuredTriple(subject="Dogs", relationship="HAS_VERB_ACTION", object="bark")
+        ]
         text = "Birds fly. Fish swim. Dogs bark."
         propositions = cse._extract_propositions(text)
         assert len(propositions) == 3
@@ -41,8 +53,10 @@ class TestCognitiveSynthesisEngine:
         assert propositions[1].subject == "Fish"
         assert propositions[2].subject == "Dogs"
 
-    def test_extract_propositions_no_triples(self, cse):
-        """Test proposition extraction from text with no clear triples."""
+    @patch("truth_recognizer.TruthRecognizer")
+    def test_extract_propositions_no_triples(self, MockTruthRecognizer, cse):
+        mock_tr_instance = MockTruthRecognizer.return_value
+        mock_tr_instance.text_to_triples.return_value = []
         text = "Hello world. How are you?"
         propositions = cse._extract_propositions(text)
         assert len(propositions) == 0
@@ -95,5 +109,8 @@ class TestCognitiveSynthesisEngine:
         assert mock_db_manager.learn_fact.call_count == 2
         mock_db_manager.learn_fact.assert_any_call(StructuredTriple(subject="sun", relationship="IS_A", object="star"))
         mock_db_manager.learn_fact.assert_any_call(StructuredTriple(subject="Stars", relationship="ARE", object="big"))
+
+
+
 
 
