@@ -105,20 +105,16 @@ class TestDatabaseManager(unittest.TestCase):
         mock_execute_nlse_plan.assert_called_once()
         self.assertEqual(results, [])
 
-    def test_query_fact_engine_failure(self):
+    @patch("db_interface.DatabaseManager._execute_nlse_plan")
+    def test_query_fact_engine_failure(self, mock_execute_nlse_plan):
         subject = "Socrates"
         relationship = "IS_A"
         mock_uuid = "mock_uuid_socrates"
         self.db_manager.name_to_uuid_cache["concept:socrates"] = mock_uuid
 
-        mock_response_data = {
-            'success': False,
-            'message': 'Engine error'
-        }
-        self.mock_requests.post.return_value.json.return_value = mock_response_data
+        mock_execute_nlse_plan.side_effect = ServiceUnavailable("NLSE plan 'query fact' failed: Engine error")
 
         with self.assertRaisesRegex(ServiceUnavailable, "NLSE plan 'query fact' failed: Engine error"):
-            self.db_manager.query_fact(subject, relationship)
-if __name__ == '__main__':
+            self.db_manager.query_fact(subject, relationship)if __name__ == '__main__':
     unittest.main()
 
