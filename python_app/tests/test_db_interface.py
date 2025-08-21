@@ -89,19 +89,20 @@ class TestDatabaseManager(unittest.TestCase):
         results = self.db_manager.query_fact(subject, relationship)
         mock_execute_nlse_plan.assert_called_once()
         self.assertEqual(results, ['Man', 'Mortal'])
-    def test_query_fact_no_results(self):
+    @patch("db_interface.DatabaseManager._execute_nlse_plan")
+    def test_query_fact_no_results(self, mock_execute_nlse_plan):
         subject = "NonExistent"
         relationship = "HAS_PROPERTY"
         mock_uuid = "mock_uuid_nonexistent"
         self.db_manager.name_to_uuid_cache["concept:nonexistent"] = mock_uuid
 
-        mock_response_data = {
+        mock_execute_nlse_plan.return_value = {
             'success': True,
             'atoms': []
         }
-        self.mock_requests.post.return_value.json.return_value = mock_response_data
 
         results = self.db_manager.query_fact(subject, relationship)
+        mock_execute_nlse_plan.assert_called_once()
         self.assertEqual(results, [])
 
     def test_query_fact_engine_failure(self):
