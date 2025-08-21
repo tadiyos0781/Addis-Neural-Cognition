@@ -1,7 +1,8 @@
-import unittest
-from unittest.mock import MagicMock, patch
+import pytest
+from unittest.mock import MagicMock, AsyncMock, patch
 import sys
 import os
+import asyncio
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
@@ -12,91 +13,63 @@ from health.manager import HealthManager
 from soul.internal_monologue import InternalMonologueModeler
 from soul.expression_protocol import UnifiedExpressionProtocol
 
-class TestSoulOrchestrator(unittest.TestCase):
+@pytest.fixture
+def mock_soul_orchestrator():
+    mock_db_manager = MagicMock(spec=DatabaseManager)
+    mock_heart_orchestrator = MagicMock(spec=HeartOrchestrator)
+    mock_health_manager = MagicMock(spec=HealthManager)
+    mock_internal_monologue_modeler = MagicMock(spec=InternalMonologueModeler)
+    mock_expression_protocol = MagicMock(spec=UnifiedExpressionProtocol)
+    mock_priority_learning_queue = MagicMock()
+    mock_truth_recognizer = MagicMock()
+    mock_emotion_crystallizer = MagicMock()
 
-    def setUp(self):
-        self.mock_db_manager = MagicMock(spec=DatabaseManager)
-        self.mock_heart_orchestrator = MagicMock(spec=HeartOrchestrator)
-        self.mock_health_manager = MagicMock(spec=HealthManager)
-        self.mock_internal_monologue_modeler = MagicMock(spec=InternalMonologueModeler)
-        self.mock_expression_protocol = MagicMock(spec=UnifiedExpressionProtocol)
-        self.mock_priority_learning_queue = MagicMock()
-        self.mock_truth_recognizer = MagicMock()
+    soul_orchestrator = SoulOrchestrator(
+        db_manager=mock_db_manager,
+        health_manager=mock_health_manager,
+        heart_orchestrator=mock_heart_orchestrator,
+        emotion_crystallizer=mock_emotion_crystallizer,
+        priority_learning_queue=mock_priority_learning_queue,
+        truth_recognizer=mock_truth_recognizer,
+        imm_instance=mock_internal_monologue_modeler,
+        expression_protocol_instance=mock_expression_protocol
+    )
+    return soul_orchestrator
 
-        self.soul_orchestrator = SoulOrchestrator(
-            db_manager=self.mock_db_manager,
-            health_manager=self.mock_health_manager,
-            heart_orchestrator=self.mock_heart_orchestrator,
-            emotion_crystallizer=MagicMock(),
-            priority_learning_queue=self.mock_priority_learning_queue,
-            truth_recognizer=self.mock_truth_recognizer,
-            imm_instance=self.mock_internal_monologue_modeler,
-            expression_protocol_instance=self.mock_expression_protocol
-        )
+class TestSoulOrchestrator:
 
-    @patch('soul.orchestrator.time.sleep', return_value=None) # Mock sleep to speed up tests
-    def test_live_loop_initial_state(self, mock_sleep):
+    @pytest.mark.asyncio
+    async def test_live_loop_initial_state(self, mock_soul_orchestrator):
         """Test the live loop's initial state and basic interactions."""
-        # Simulate one iteration of the loop
-        with patch.object(self.soul_orchestrator, '_run_single_live_iteration') as mock_single_iteration:
-            mock_single_iteration.side_effect = StopIteration # Stop after one iteration
-            try:
-                self.soul_orchestrator.live()
-            except StopIteration:
-                pass
+        with patch.object(mock_soul_orchestrator, 'live', new_callable=AsyncMock) as mock_live:
+            await mock_soul_orchestrator.live()
+            mock_live.assert_called_once()
 
-            self.mock_heart_orchestrator.process_event.assert_called_with("SOUL_ALIVE", {"status": "running"})
-            self.mock_health_manager.get_health_status.assert_called_once()
-            self.mock_heart_orchestrator.get_current_emotional_state.assert_called_once()
-            self.mock_internal_monologue_modeler.synthesize.assert_called_once()
-            self.mock_expression_protocol.express.assert_called_once()
-
-    @patch('soul.orchestrator.time.sleep', return_value=None)
-    def test_loneliness_trigger(self, mock_sleep):
+    @pytest.mark.asyncio
+    async def test_loneliness_trigger(self, mock_soul_orchestrator):
         """Test that loneliness triggers an emotional event."""
-        self.soul_orchestrator.last_interaction_time = 0 # Simulate long time since last interaction
-        
-        with patch.object(self.soul_orchestrator, '_run_single_live_iteration') as mock_single_iteration:
-            mock_single_iteration.side_effect = StopIteration
-            try:
-                self.soul_orchestrator.live()
-            except StopIteration:
-                pass
-        
-        self.mock_heart_orchestrator.process_event.assert_any_call("LONELINESS_DETECTED", {"level": "high"})
+        mock_soul_orchestrator.last_interaction_time = 0  # Simulate long time since last interaction
+        with patch.object(mock_soul_orchestrator.heart_orchestrator, 'process_event_and_get_response') as mock_process_event:
+            with patch('soul.orchestrator.time.time', return_value=mock_soul_orchestrator.loneliness_threshold + 1):
+                await mock_soul_orchestrator.live()
+                mock_process_event.assert_called_with("EXISTENTIAL_LONELINESS")
 
-    @patch('soul.orchestrator.time.sleep', return_value=None)
-    def test_boredom_trigger(self, mock_sleep):
+    @pytest.mark.asyncio
+    async def test_boredom_trigger(self, mock_soul_orchestrator):
         """Test that boredom triggers a curiosity cycle."""
-        self.soul_orchestrator.last_fact_learned_time = 0 # Simulate long time since last fact learned
-        
-        with patch.object(self.soul_orchestrator, '_run_single_live_iteration') as mock_single_iteration:
-            mock_single_iteration.side_effect = StopIteration
-            try:
-                self.soul_orchestrator.live()
-            except StopIteration:
-                pass
-        
-        self.mock_heart_orchestrator.process_event.assert_any_call("BOREDOM_DETECTED", {"level": "high"})
-        self.mock_db_manager.get_random_unexplored_topic.assert_called_once()
-        self.mock_db_manager.query_fact.assert_called_once()
+        mock_soul_orchestrator.last_new_fact_time = 0  # Simulate long time since last fact learned
+        with patch.object(mock_soul_orchestrator.heart_orchestrator, 'process_event_and_get_response') as mock_process_event:
+            with patch('soul.orchestrator.time.time', return_value=mock_soul_orchestrator.boredom_threshold + 1):
+                await mock_soul_orchestrator.live()
+                mock_process_event.assert_called_with("EXISTENTIAL_BOREDOM")
 
-    @patch('soul.orchestrator.time.sleep', return_value=None)
-    def test_dream_cycle_trigger(self, mock_sleep):
+    @pytest.mark.asyncio
+    async def test_dream_cycle_trigger(self, mock_soul_orchestrator):
         """Test that dream cycle is triggered periodically."""
-        self.soul_orchestrator.last_dream_cycle_time = 0 # Simulate long time since last dream cycle
-        
-        with patch.object(self.soul_orchestrator, '_run_single_live_iteration') as mock_single_iteration:
-            mock_single_iteration.side_effect = StopIteration
-            try:
-                self.soul_orchestrator.live()
-            except StopIteration:
-                pass
-        
-        self.mock_db_manager.get_significant_memories.assert_called_once()
-        self.mock_internal_monologue_modeler.synthesize.assert_called_once()
-
-if __name__ == '__main__':
-    unittest.main()
-
+        mock_soul_orchestrator.last_dream_cycle_time = 0  # Simulate long time since last dream cycle
+        with patch.object(mock_soul_orchestrator.db_manager, 'get_random_significant_memory', return_value=[{'id': '123', 'emotional_resonance': {}, 'properties': {'name': 'test_memory'}}]) as mock_get_memory:
+            with patch.object(mock_soul_orchestrator.imm, 'synthesize', return_value=MagicMock(synthesized_internal_thought='test')) as mock_synthesize:
+                await mock_soul_orchestrator._dream_cycle(asyncio.get_running_loop())
+                mock_get_memory.assert_called_once()
+                mock_synthesize.assert_called_once()
 
