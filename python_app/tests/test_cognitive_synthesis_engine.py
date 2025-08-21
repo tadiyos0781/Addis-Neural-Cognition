@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 from cognitive_synthesis_engine import CognitiveSynthesisEngine
 from db_interface import DatabaseManager
 from models import StructuredTriple
+from truth_recognizer import TruthRecognizer
 
 @pytest.fixture
 def mock_db_manager():
@@ -23,10 +24,8 @@ def cse(mock_db_manager, mock_truth_recognizer):
     return CognitiveSynthesisEngine(db_manager=mock_db_manager, truth_recognizer=mock_truth_recognizer)
 class TestCognitiveSynthesisEngine:
 
-    @patch("truth_recognizer.TruthRecognizer")
-    def test_extract_propositions_simple_sentence(self, MockTruthRecognizer, cse):
-        mock_tr_instance = MockTruthRecognizer.return_value
-        mock_tr_instance.text_to_triples.return_value = [
+    def test_extract_propositions_simple_sentence(self, cse, mock_truth_recognizer):
+        mock_truth_recognizer.text_to_triples.return_value = [
             StructuredTriple(subject="Socrates", relationship="IS_A", object="man")
         ]
         text = "Socrates is a man."
@@ -38,10 +37,8 @@ class TestCognitiveSynthesisEngine:
         assert propositions[0].relationship == "IS_A"
         assert propositions[0].object == "man"
 
-    @patch("truth_recognizer.TruthRecognizer")
-    def test_extract_propositions_multiple_sentences(self, MockTruthRecognizer, cse):
-        mock_tr_instance = MockTruthRecognizer.return_value
-        mock_tr_instance.text_to_triples.return_value = [
+    def test_extract_propositions_multiple_sentences(self, cse, mock_truth_recognizer):
+        mock_truth_recognizer.text_to_triples.return_value = [
             StructuredTriple(subject="Birds", relationship="HAS_VERB_ACTION", object="fly"),
             StructuredTriple(subject="Fish", relationship="HAS_VERB_ACTION", object="swim"),
             StructuredTriple(subject="Dogs", relationship="HAS_VERB_ACTION", object="bark")
@@ -53,10 +50,8 @@ class TestCognitiveSynthesisEngine:
         assert propositions[1].subject == "Fish"
         assert propositions[2].subject == "Dogs"
 
-    @patch("truth_recognizer.TruthRecognizer")
-    def test_extract_propositions_no_triples(self, MockTruthRecognizer, cse):
-        mock_tr_instance = MockTruthRecognizer.return_value
-        mock_tr_instance.text_to_triples.return_value = []
+    def test_extract_propositions_no_triples(self, cse, mock_truth_recognizer):
+        mock_truth_recognizer.text_to_triples.return_value = []
         text = "Hello world. How are you?"
         propositions = cse._extract_propositions(text)
         assert len(propositions) == 0
@@ -70,9 +65,7 @@ class TestCognitiveSynthesisEngine:
         reconciled_triples = cse._reconcile_knowledge([new_triple])
         assert len(reconciled_triples) == 1
         assert reconciled_triples[0] == new_triple
-        mock_logger.info.assert_called_with("No contradiction found for Socrates IS_A Man.")
-
-    @patch("cognitive_synthesis_engine.logger")
+        mock_logger.info.assert_called_with(f"CSE: No contradiction found for proposition: {new_triple}.")
     def test_reconcile_knowledge_with_contradiction(self, mock_logger, cse, mock_db_manager):
         """Test reconciliation when a contradiction exists."""
         new_triple = StructuredTriple(subject="Socrates", relationship="IS_A", object="Immortal")
@@ -87,8 +80,8 @@ class TestCognitiveSynthesisEngine:
 
         reconciled_triples = cse._reconcile_knowledge([new_triple])
         
-        assert len(reconciled_triples) == 1 # Or 0 if it discards
-        mock_logger.warning.assert_called_with("Contradiction detected for Socrates IS_A Immortal. This fact will not be learned.")
+        assert len(reconciled_triples) == 0 # Should discard due to contradiction
+        mock_logger.warning.assert_called_with(f"CSE: Contradiction detected for proposition: {new_triple}. Discarding.")
 
     def test_process_text(self, cse, mock_db_manager):
         """Test the end-to-end process_text method."""
