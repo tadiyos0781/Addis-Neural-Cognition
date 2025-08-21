@@ -151,3 +151,5 @@ class EmotionCrystallizer:
             
         logger.info(f"Crystallizer: Finished processing run for {len(illusions)} illusions.")
         return prototypes
+import uuid
+
