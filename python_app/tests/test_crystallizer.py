@@ -64,7 +64,7 @@ class TestEmotionCrystallizer(unittest.TestCase):
         self.mock_db_manager.redis_client.rpop.side_effect = mock_illusions_raw + [None]
 
         mock_dbscan_instance = MockDBSCAN.return_value
-        mock_dbscan_instance.fit_predict.return_value = [0, 0, 0, 1, 1, 1] # Two clusters, each meeting threshold
+        mock_dbscan_instance.fit_predict.return_value = [0, 0, 0, 0, 0, 1, 1, 1, 1, 1] # Two clusters, each meeting threshold
 
         prototypes = self.crystallizer.run()
         self.assertEqual(len(prototypes), 2) # Expecting two prototypes

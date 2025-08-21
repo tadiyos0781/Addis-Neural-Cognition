@@ -87,17 +87,11 @@ class EmotionCrystallizer:
         num_clusters = len(set(clusters)) - (1 if -1 in clusters else 0)
         logger.info(f"Crystallizer found {num_clusters} potential emotion clusters.")
         
-        grouped_illusions = []
-        for cluster_id in range(num_clusters):
-            cluster = [
-                illusion for i, illusion in enumerate(illusions) 
-                if clusters[i] == cluster_id
-            ]
-            grouped_illusions.append(cluster)
-        
+        grouped_illusions = [[] for _ in range(num_clusters)]
+        for i, cluster_id in enumerate(clusters):
+            if cluster_id != -1:
+                grouped_illusions[cluster_id].append(illusions[i])
         return grouped_illusions
-
-    def _create_prototype_from_cluster(self, cluster: List[Dict[str, Any]]):
         """
         If a cluster is large enough, this creates a stable Emotion Prototype from it.
         """

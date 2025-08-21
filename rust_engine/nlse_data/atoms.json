@@ -416,6 +416,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "74d6792a-d7f5-403f-bec3-af62120c6815": {
+    "id": "74d6792a-d7f5-403f-bec3-af62120c6815",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "d"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "c761ed50-f9da-4b9a-a1a9-faf364733625": {
     "id": "c761ed50-f9da-4b9a-a1a9-faf364733625",
     "label": "Concept",
@@ -494,6 +509,21 @@
         "access_timestamp": 1755735728
       }
     ]
+  },
+  "ec6ea1d7-4f80-4f04-a342-d795480e9b90": {
+    "id": "ec6ea1d7-4f80-4f04-a342-d795480e9b90",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "e"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
   },
   "249993f4-b3b6-4ac8-b313-27a619efb1ac": {
     "id": "249993f4-b3b6-4ac8-b313-27a619efb1ac",
@@ -1265,6 +1295,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "5fb65e70-d30d-4a1c-b69a-99dde4f00fe2": {
+    "id": "5fb65e70-d30d-4a1c-b69a-99dde4f00fe2",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "s"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "6762dd19-1c8e-4742-88cb-42cffd51d5bb": {
     "id": "6762dd19-1c8e-4742-88cb-42cffd51d5bb",
     "label": "Concept",
@@ -1305,6 +1350,21 @@
     "properties": {
       "name": {
         "String": "s"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "af2d6a1c-7ad6-4e20-b004-8e8a9af6efe2": {
+    "id": "af2d6a1c-7ad6-4e20-b004-8e8a9af6efe2",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "o"
       }
     },
     "emotional_resonance": {},
@@ -1783,6 +1843,85 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "5c02c0f6-b4d4-40ca-a929-321b15a6e126": {
+    "id": "5c02c0f6-b4d4-40ca-a929-321b15a6e126",
+    "label": "Word",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "test_word"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": [
+      {
+        "target_id": "258cb7a6-0b56-4117-8300-91f099b3cdd8",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "74d6792a-d7f5-403f-bec3-af62120c6815",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "ec6ea1d7-4f80-4f04-a342-d795480e9b90",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "4a8d0a01-783e-472e-b8a3-574c78ab5ebb",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "35b79e8d-3eed-41f0-ab4a-816178c26559",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "5fb65e70-d30d-4a1c-b69a-99dde4f00fe2",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "87e5829a-228e-452a-a3cc-9102501d2edc",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      },
+      {
+        "target_id": "4a682b75-4f14-4908-9d61-46d1bccfd276",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741215
+      }
+    ]
+  },
+  "35b79e8d-3eed-41f0-ab4a-816178c26559": {
+    "id": "35b79e8d-3eed-41f0-ab4a-816178c26559",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "r"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "f5025486-f1c1-4196-92bf-e1e530eb3bc6": {
     "id": "f5025486-f1c1-4196-92bf-e1e530eb3bc6",
     "label": "Concept",
@@ -1793,6 +1932,21 @@
     "properties": {
       "name": {
         "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "ddf51be8-fdb3-44bf-b311-d1cb13f79572": {
+    "id": "ddf51be8-fdb3-44bf-b311-d1cb13f79572",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "d"
       }
     },
     "emotional_resonance": {},
@@ -1962,6 +2116,21 @@
     "properties": {
       "name": {
         "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "2589f610-4471-471f-a7a1-54e7dad7df6b": {
+    "id": "2589f610-4471-471f-a7a1-54e7dad7df6b",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "s"
       }
     },
     "emotional_resonance": {},
@@ -2207,6 +2376,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "4a8d0a01-783e-472e-b8a3-574c78ab5ebb": {
+    "id": "4a8d0a01-783e-472e-b8a3-574c78ab5ebb",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "o"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "5e07b4e7-0500-4431-98e1-8bd00e8be86c": {
     "id": "5e07b4e7-0500-4431-98e1-8bd00e8be86c",
     "label": "Concept",
@@ -2217,6 +2401,21 @@
     "properties": {
       "name": {
         "String": "e"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "baaa4cf9-2947-4e34-89a3-eec04e68da08": {
+    "id": "baaa4cf9-2947-4e34-89a3-eec04e68da08",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "r"
       }
     },
     "emotional_resonance": {},
@@ -2236,6 +2435,70 @@
     },
     "emotional_resonance": {},
     "embedded_relationships": []
+  },
+  "8a84922b-f39b-4ae9-be14-aea210b14482": {
+    "id": "8a84922b-f39b-4ae9-be14-aea210b14482",
+    "label": "Word",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "test_word"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": [
+      {
+        "target_id": "8e03e885-054a-41df-ae6b-62b34d9c8714",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "ddf51be8-fdb3-44bf-b311-d1cb13f79572",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "75b7963b-4449-49de-ac18-e4efd8f89f5c",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "af2d6a1c-7ad6-4e20-b004-8e8a9af6efe2",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "baaa4cf9-2947-4e34-89a3-eec04e68da08",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "2589f610-4471-471f-a7a1-54e7dad7df6b",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "be842e6e-8300-4911-b1cd-cf5021f12d07",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      },
+      {
+        "target_id": "da4c46a5-795c-45a6-9d64-aacd07f9f8bd",
+        "rel_type": "HasPart",
+        "strength": 1.0,
+        "access_timestamp": 1755741251
+      }
+    ]
   },
   "e7ed4e43-75fb-4daa-9f78-2451eaf73bd7": {
     "id": "e7ed4e43-75fb-4daa-9f78-2451eaf73bd7",
@@ -2432,6 +2695,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "8e03e885-054a-41df-ae6b-62b34d9c8714": {
+    "id": "8e03e885-054a-41df-ae6b-62b34d9c8714",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "72923e58-83c4-4b7e-9a45-ebc211175834": {
     "id": "72923e58-83c4-4b7e-9a45-ebc211175834",
     "label": "Concept",
@@ -2442,6 +2720,21 @@
     "properties": {
       "name": {
         "String": "s"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "be842e6e-8300-4911-b1cd-cf5021f12d07": {
+    "id": "be842e6e-8300-4911-b1cd-cf5021f12d07",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "t"
       }
     },
     "emotional_resonance": {},
@@ -2572,6 +2865,21 @@
     "label": "Concept",
     "significance": 1.0,
     "access_timestamp": 1755735542,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "w"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "da4c46a5-795c-45a6-9d64-aacd07f9f8bd": {
+    "id": "da4c46a5-795c-45a6-9d64-aacd07f9f8bd",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
     "context_id": null,
     "state_flags": 0,
     "properties": {
@@ -2920,6 +3228,21 @@
     "emotional_resonance": {},
     "embedded_relationships": []
   },
+  "75b7963b-4449-49de-ac18-e4efd8f89f5c": {
+    "id": "75b7963b-4449-49de-ac18-e4efd8f89f5c",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741251,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "e"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
   "ac10a017-54e4-4cd9-b8ed-dbd3199c62d4": {
     "id": "ac10a017-54e4-4cd9-b8ed-dbd3199c62d4",
     "label": "Concept",
@@ -2930,6 +3253,21 @@
     "properties": {
       "name": {
         "String": "w"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "87e5829a-228e-452a-a3cc-9102501d2edc": {
+    "id": "87e5829a-228e-452a-a3cc-9102501d2edc",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "t"
       }
     },
     "emotional_resonance": {},
@@ -3039,6 +3377,21 @@
     "properties": {
       "name": {
         "String": "d"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
+  },
+  "4a682b75-4f14-4908-9d61-46d1bccfd276": {
+    "id": "4a682b75-4f14-4908-9d61-46d1bccfd276",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "w"
       }
     },
     "emotional_resonance": {},
@@ -3370,6 +3723,21 @@
         "access_timestamp": 1755734983
       }
     ]
+  },
+  "258cb7a6-0b56-4117-8300-91f099b3cdd8": {
+    "id": "258cb7a6-0b56-4117-8300-91f099b3cdd8",
+    "label": "Concept",
+    "significance": 1.0,
+    "access_timestamp": 1755741215,
+    "context_id": null,
+    "state_flags": 0,
+    "properties": {
+      "name": {
+        "String": "_"
+      }
+    },
+    "emotional_resonance": {},
+    "embedded_relationships": []
   },
   "8a999dc0-3edb-4a61-b084-1d645fcd86ba": {
     "id": "8a999dc0-3edb-4a61-b084-1d645fcd86ba",
