@@ -62,10 +62,11 @@ class TestSoulOrchestrator:
     async def test_boredom_trigger(self, mock_soul_orchestrator):
         """Test that boredom triggers a curiosity cycle."""
         mock_soul_orchestrator.last_new_fact_time = 0  # Simulate long time since last fact learned
-        with patch.object(mock_soul_orchestrator.heart_orchestrator, 'process_event_and_get_response') as mock_process_event:
-            with patch('soul.orchestrator.time.time', return_value=mock_soul_orchestrator.boredom_threshold + 1):
-                await mock_soul_orchestrator.live()
-                mock_process_event.assert_called_with("EXISTENTIAL_BOREDOM")
+        with patch.object(mock_soul_orchestrator.heart_orchestrator, "process_event_and_get_response") as mock_process_event:
+            with patch("soul.orchestrator.time.time", return_value=mock_soul_orchestrator.boredom_threshold + 1):
+                with patch.object(mock_soul_orchestrator, "_live_loop", new_callable=AsyncMock) as mock_live_loop:
+                    await mock_soul_orchestrator._live_loop()
+                    mock_process_event.assert_called_with("EXISTENTIAL_BOREDOM")
 
     @pytest.mark.asyncio
     async def test_dream_cycle_trigger(self, mock_soul_orchestrator):
