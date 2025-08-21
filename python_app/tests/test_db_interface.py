@@ -115,6 +115,7 @@ class TestDatabaseManager(unittest.TestCase):
         mock_execute_nlse_plan.side_effect = ServiceUnavailable("NLSE plan 'query fact' failed: Engine error")
 
         with self.assertRaisesRegex(ServiceUnavailable, "NLSE plan 'query fact' failed: Engine error"):
-            self.db_manager.query_fact(subject, relationship)if __name__ == '__main__':
+            self.db_manager.query_fact(subject, relationship)
+if __name__ == '__main__':
     unittest.main()
 
