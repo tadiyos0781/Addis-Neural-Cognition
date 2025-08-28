@@ -21,6 +21,7 @@ build/
 # IDE
 .vscode/
 .idea/
+Games/
 
 # OS specific
 .DS_Store
